@@ -1,0 +1,23 @@
+{
+  "name": "ai-for-business",
+  "version": "1.0.0",
+  "description": "Unwind GTM AI Agent development library",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.0.0"
+  },
+  "scripts": {
+    "dev": "netlify dev",
+    "test:research": "node -e \"const {handler}=require('./netlify/functions/bdr-research');handler({httpMethod:'POST',body:JSON.stringify({company:'Rippling',role:'VP Sales',product:'RevOps consulting',persona:'VP Sales at Series B SaaS'})}).then(r=>console.log(JSON.parse(r.body)))\"",
+    "test:generate": "node -e \"const {handler}=require('./netlify/functions/bdr-generate');handler({httpMethod:'POST',body:JSON.stringify({company:'Rippling',role:'VP Sales',product:'RevOps consulting',tone:'direct and conversational',cta:'15-minute call'})}).then(r=>console.log(JSON.parse(r.body)))\"",
+    "python:install": "pip install anthropic requests beautifulsoup4 feedparser fastapi uvicorn rich --break-system-packages",
+    "python:server": "uvicorn scripts.bdr_pipeline:app --reload --port 8001",
+    "python:test": "python scripts/bdr_pipeline.py --company Rippling --role 'VP Sales' --product 'RevOps consulting' --outreach"
+  }
+}

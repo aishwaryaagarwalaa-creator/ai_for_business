@@ -1,0 +1,29 @@
+[build]
+  functions = "netlify/functions"
+  publish   = "."
+
+[functions]
+  node_bundler    = "esbuild"
+  included_files  = ["netlify/functions/**"]
+
+# Increase timeout for the agentic research loop (default is 10s)
+[functions."bdr-research"]
+  timeout = 30
+
+[functions."bdr-generate"]
+  timeout = 26
+
+[functions."bdr-objection"]
+  timeout = 20
+
+# Environment variables (set real values in Netlify UI → Site settings → Env vars)
+# ANTHROPIC_API_KEY  — required
+# BRAVE_API_KEY      — optional: Brave Search for better web results (free tier: 2000/month)
+#                      Sign up at https://api.search.brave.com/
+
+[[headers]]
+  for = "/netlify/functions/*"
+  [headers.values]
+    Access-Control-Allow-Origin  = "*"
+    Access-Control-Allow-Methods = "POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"

@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI BDR Agent — Full Outbound Workflow | Unwind GTM</title>
+  <meta name="description" content="The complete AI-powered BDR workflow in one agent: ICP definition, prospect research, personalized outreach (email, LinkedIn, call), and live objection handling.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/ai-bdr-agent.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+  <style>
+
+    /* ─────────────────────────────────────────
+       STEP PROGRESS BAR
+    ───────────────────────────────────────── */
+    .bdr-steps {
+      display: flex;
+      align-items: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem var(--space-md);
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      gap: 0;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      cursor: default;
+    }
+    .step-item.clickable { cursor: pointer; }
+    .step-item.clickable:hover .step-label { text-decoration: underline; }
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800;
+      font-family: var(--font-display);
+      background: var(--bg-light);
+      border: 2px solid var(--border);
+      color: var(--muted);
+      transition: all 0.25s;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .step-num.active  { background: var(--blue);   border-color: var(--blue);   color: #fff; box-shadow: 0 0 0 4px rgba(26,86,219,0.12); }
+    .step-num.done    { background: #10b981;        border-color: #10b981;       color: #fff; }
+    .step-text { display: flex; flex-direction: column; }
+    .step-label {
+      font-size: 0.8rem; font-weight: 700;
+      color: var(--muted); font-family: var(--font-display);
+      line-height: 1.2; transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .step-label.active { color: var(--navy); }
+    .step-label.done   { color: #10b981; }
+    .step-sublabel {
+      font-size: 0.62rem; color: var(--muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .step-connector {
+      flex: 1; height: 2px;
+      background: var(--border);
+      margin: 0 0.75rem; min-width: 20px;
+      transition: background 0.3s;
+    }
+    .step-connector.done { background: #10b981; }
+
+    /* ─────────────────────────────────────────
+       STEP PANELS
+    ───────────────────────────────────────── */
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    /* ─────────────────────────────────────────
+       CONTEXT BANNER
+    ───────────────────────────────────────── */
+    .ctx-banner {
+      background: var(--light-blue);
+      border: 1px solid rgba(26,86,219,0.15);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: var(--space-md);
+      font-size: 0.82rem; color: var(--navy); line-height: 1.6;
+      display: none;
+    }
+    .ctx-banner strong { color: var(--blue); }
+    .ctx-banner .ctx-divider { margin: 0 0.5rem; color: var(--border); }
+
+    /* ─────────────────────────────────────────
+       STEP OUTPUT AREA
+    ───────────────────────────────────────── */
+    .step-output {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .output-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 0.75rem;
+    }
+    .step-actions {
+      display: flex; gap: 0.75rem;
+      align-items: center; flex-wrap: wrap;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-next {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--navy); color: white; border: none;
+      border-radius: 8px; padding: 10px 20px;
+      font-size: 0.875rem; font-weight: 700;
+      cursor: pointer; font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+    .btn-next:hover { background: #162040; transform: translateX(2px); }
+    .btn-restart {
+      background: none; border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 16px;
+      font-size: 0.8rem; color: var(--muted);
+      cursor: pointer; font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+    .btn-restart:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ─────────────────────────────────────────
+       OUTREACH TABS (Step 3)
+    ───────────────────────────────────────── */
+    .o-tabs {
+      display: flex; gap: 0.4rem;
+      margin-bottom: 1rem; flex-wrap: wrap;
+    }
+    .o-tab {
+      padding: 6px 18px; border: 1.5px solid var(--border);
+      border-radius: 100px; background: white;
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--muted); cursor: pointer;
+      transition: all 0.2s; font-family: var(--font-body);
+    }
+    .o-tab.active {
+      background: var(--navy); color: white;
+      border-color: var(--navy);
+    }
+    .o-tab-panel { display: none; }
+    .o-tab-panel.active { display: block; }
+
+    /* LinkedIn message box */
+    .linkedin-box {
+      background: white;
+      border: 1.5px solid #0077b5;
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem; color: var(--navy);
+      line-height: 1.7; white-space: pre-wrap;
+      max-width: 540px;
+      position: relative;
+    }
+    .linkedin-box::before {
+      content: 'LinkedIn';
+      position: absolute; top: -10px; left: 14px;
+      background: #0077b5; color: white;
+      font-size: 0.62rem; font-weight: 700;
+      font-family: var(--font-mono); letter-spacing: 0.1em;
+      padding: 2px 8px; border-radius: 4px;
+    }
+    .char-count {
+      font-family: var(--font-mono);
+      font-size: 0.65rem; color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .char-count.warn { color: var(--orange); }
+
+    /* Call script box */
+    .call-box {
+      background: white; border: 1px solid var(--border);
+      border-radius: 8px; overflow: hidden;
+    }
+    .call-box-header {
+      background: var(--navy); color: white;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .call-box-body {
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem; line-height: 1.75; color: var(--navy);
+    }
+    .call-box-body .output-body h3 {
+      font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.1em; font-family: var(--font-mono);
+      color: var(--muted); margin: 0.75rem 0 0.3rem;
+    }
+
+    /* ─────────────────────────────────────────
+       LOADING / THINKING STATE
+    ───────────────────────────────────────── */
+    .thinking-wrap {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2.5rem; gap: 0.75rem; text-align: center;
+    }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .thinking-msg {
+      font-size: 0.82rem; color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ─────────────────────────────────────────
+       HERO STATS STRIP
+    ───────────────────────────────────────── */
+    .bdr-stats {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: var(--space-md);
+    }
+    .stat-pill {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 800; color: var(--navy);
+      line-height: 1;
+    }
+    .stat-val span { color: var(--orange); }
+    .stat-key {
+      font-size: 0.7rem; color: var(--muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+
+    /* ─────────────────────────────────────────
+       PROSPECT CARD (builds up across steps)
+    ───────────────────────────────────────── */
+    .prospect-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .prospect-card-eyebrow {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .prospect-card-eyebrow::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .prospect-fields {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr));
+      gap: 0.5rem 1rem;
+    }
+    .prospect-field { display: flex; flex-direction: column; gap: 2px; }
+    .pf-key { font-size: 0.68rem; color: var(--muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+    .pf-val { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+    .status-dot {
+      display: inline-block;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981; margin-right: 4px;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.15);
+    }
+
+    /* ─────────────────────────────────────────
+       SIGNAL CHIPS + ENRICHMENT PANEL
+    ───────────────────────────────────────── */
+    .signals-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .signals-panel-header {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.875rem;
+    }
+    .signals-panel-title {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--navy); font-weight: 700; flex: 1;
+    }
+    .data-quality-badge {
+      font-family: var(--font-mono); font-size: 0.6rem;
+      padding: 3px 8px; border-radius: 4px;
+      font-weight: 700; text-transform: uppercase;
+    }
+    .dq-high   { background:#d1fae5; color:#065f46; }
+    .dq-medium { background:#fef3c7; color:#92400e; }
+    .dq-low    { background:#fee2e2; color:#991b1b; }
+    .signals-chips {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 0.875rem;
+    }
+    .sig-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 5px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 600;
+      font-family: var(--font-mono); cursor: default;
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .sig-chip[data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute; bottom: calc(100% + 6px); left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy); color: white;
+      font-size: 0.7rem; white-space: nowrap;
+      padding: 5px 10px; border-radius: 6px;
+      font-family: var(--font-body); font-weight: 400;
+      max-width: 280px; white-space: normal; text-align: center;
+      z-index: 100;
+    }
+    .sig-chip.funding { background:#dbeafe; color:#1e40af; border-color:#bfdbfe; }
+    .sig-chip.hiring  { background:#d1fae5; color:#065f46; border-color:#a7f3d0; }
+    .sig-chip.news    { background:#fef3c7; color:#92400e; border-color:#fde68a; }
+    .sig-chip.product { background:#ede9fe; color:#5b21b6; border-color:#ddd6fe; }
+    .sig-chip.risk    { background:#fee2e2; color:#991b1b; border-color:#fecaca; }
+    .sig-chip.tech    { background:#e0f2fe; color:#0369a1; border-color:#bae6fd; }
+
+    /* ─────────────────────────────────────────
+       NEWS FEED
+    ───────────────────────────────────────── */
+    .news-feed {
+      border-top: 1px solid var(--border);
+      padding-top: 0.875rem;
+    }
+    .news-feed-label {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .news-item {
+      display: flex; gap: 0.5rem; align-items: flex-start;
+      padding: 0.4rem 0; border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .news-item:last-child { border-bottom: none; }
+    .news-dot { width: 6px; height: 6px; background: var(--blue); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .news-headline { color: var(--navy); line-height: 1.4; flex: 1; }
+    .news-date { font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); white-space: nowrap; }
+
+    /* ─────────────────────────────────────────
+       CONFIDENCE METER
+    ───────────────────────────────────────── */
+    .confidence-bar-wrap {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; color: var(--muted);
+      font-family: var(--font-mono); margin-top: 0.75rem;
+    }
+    .confidence-bar {
+      flex: 1; height: 4px; background: var(--border);
+      border-radius: 2px; overflow: hidden;
+    }
+    .confidence-fill {
+      height: 100%; background: var(--blue); border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+
+    /* ─────────────────────────────────────────
+       QUALITY SCORE BADGE (outreach step)
+    ───────────────────────────────────────── */
+    .quality-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 4px 10px; border-radius: 100px;
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+    }
+    .quality-badge.high   { background: #d1fae5; color: #065f46; }
+    .quality-badge.medium { background: #fef3c7; color: #92400e; }
+    .quality-badge.low    { background: #fee2e2; color: #991b1b; }
+
+    /* ─────────────────────────────────────────
+       OBJECTION STRUCTURED CARDS
+    ───────────────────────────────────────── */
+    .obj-cards { display: flex; flex-direction: column; gap: 0.75rem; }
+    .obj-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 8px; padding: 1rem 1.25rem;
+    }
+    .obj-card-label {
+      font-family: var(--font-mono); font-size: 0.58rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .obj-card-body { font-size: 0.875rem; color: var(--navy); line-height: 1.7; }
+    .obj-card.highlight { border-color: var(--blue); background: var(--light-blue); }
+    .obj-card.highlight .obj-card-label { color: var(--blue); }
+    .obj-card.warning { border-color: #f59e0b; background: #fffbeb; }
+    .obj-dont-list { list-style: none; padding: 0; margin: 0; }
+    .obj-dont-list li { padding: 3px 0; font-size: 0.875rem; color: var(--navy); }
+    .obj-dont-list li::before { content: "✗ "; color: #ef4444; font-weight: 700; }
+
+    /* ─────────────────────────────────────────
+       TOOL CALLS INDICATOR
+    ───────────────────────────────────────── */
+    .tool-calls-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--light-blue);
+      border: 1px solid rgba(26,86,219,0.2);
+      border-radius: 100px; padding: 3px 10px;
+      font-family: var(--font-mono); font-size: 0.6rem;
+      color: var(--blue); font-weight: 700;
+    }
+
+    /* ─────────────────────────────────────────
+       MOBILE
+    ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .bdr-steps { padding: 1rem; gap: 0; }
+      .step-sublabel { display: none; }
+      .step-connector { min-width: 10px; margin: 0 0.4rem; }
+      .bdr-stats { gap: 0.5rem; }
+      .stat-pill { padding: 0.5rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="content-layer">
+      <div class="tool-page" style="max-width:880px">
+
+        <a href="../index.html" class="tool-back">← All Agents</a>
+
+        <!-- Header -->
+        <div class="tool-header">
+          <span class="tool-emoji">🤖</span>
+          <div>
+            <div class="tool-cat">BDR / SDR</div>
+            <h1 class="tool-title">AI BDR Agent</h1>
+            <p class="tool-subtitle">The complete outbound workflow in one agent — ICP, prospect research, personalized email, LinkedIn and cold call scripts, and live objection handling. What takes a rep 45 minutes of prep, this does in under two.</p>
+          </div>
+        </div>
+
+        <!-- Stats strip -->
+        <div class="bdr-stats">
+          <div class="stat-pill">
+            <div class="stat-val"><span>4</span> steps</div>
+            <div class="stat-key">Full workflow</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val"><span>3</span> channels</div>
+            <div class="stat-key">Email · LinkedIn · Call</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val">45 → <span>2</span> min</div>
+            <div class="stat-key">Prep time saved</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-val"><span>∞</span> objections</div>
+            <div class="stat-key">Live handled</div>
+          </div>
+        </div>
+
+        <!-- Prospect card (fills in from step 2 onwards) -->
+        <div class="prospect-card" id="prospectCard">
+          <div class="prospect-card-eyebrow">Active Prospect</div>
+          <div class="prospect-fields" id="prospectFields"></div>
+        </div>
+
+        <!-- ── STEP PROGRESS BAR ── -->
+        <div class="bdr-steps">
+          <div class="step-item clickable" id="stepitem-1" onclick="tryGoToStep(1)">
+            <div class="step-num active" id="snum-1">1</div>
+            <div class="step-text">
+              <span class="step-label active" id="slabel-1">Setup</span>
+              <span class="step-sublabel">ICP & product</span>
+            </div>
+          </div>
+          <div class="step-connector" id="conn-1-2"></div>
+          <div class="step-item" id="stepitem-2" onclick="tryGoToStep(2)">
+            <div class="step-num" id="snum-2">2</div>
+            <div class="step-text">
+              <span class="step-label" id="slabel-2">Research</span>
+              <span class="step-sublabel">Prospect intel</span>
+            </div>
+          </div>
+          <div class="step-connector" id="conn-2-3"></div>
+          <div class="step-item" id="stepitem-3" onclick="tryGoToStep(3)">
+            <div class="step-num" id="snum-3">3</div>
+            <div class="step-text">
+              <span class="step-label" id="slabel-3">Outreach</span>
+              <span class="step-sublabel">Email · LinkedIn · Call</span>
+            </div>
+          </div>
+          <div class="step-connector" id="conn-3-4"></div>
+          <div class="step-item" id="stepitem-4" onclick="tryGoToStep(4)">
+            <div class="step-num" id="snum-4">4</div>
+            <div class="step-text">
+              <span class="step-label" id="slabel-4">Objections</span>
+              <span class="step-sublabel">Live handling</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             STEP 1 — ICP & SETUP
+        ═══════════════════════════════════════ -->
+        <div class="step-panel active" id="panel-1">
+          <div class="tool-form-panel">
+            <div class="field-group">
+              <label>What do you sell? <span class="req">*</span></label>
+              <textarea id="s1-product" rows="2" placeholder="e.g. RevOps consulting — CRM architecture, pipeline design, and GTM strategy for B2B SaaS teams"></textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Target persona <span class="req">*</span></label>
+                <input type="text" id="s1-persona" placeholder="e.g. VP Sales at a Series B SaaS">
+              </div>
+              <div class="field-group">
+                <label>Target company profile</label>
+                <input type="text" id="s1-profile" placeholder="e.g. 50–200 employees, B2B SaaS, US/UK">
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Your #1 differentiator</label>
+              <input type="text" id="s1-diff" placeholder="e.g. Ex-Salesforce AEs who've actually run sales teams — not just consulted">
+            </div>
+            <div class="run-badge-wrap"><span class="run-badge" id="runBadge"></span></div>
+            <button class="btn btn-primary run-btn" id="runBtn1" onclick="runStep1()">Generate ICP & Positioning →</button>
+          </div>
+
+          <div class="step-output" id="out-1">
+            <div class="output-section-label">ICP & Positioning Summary</div>
+            <div class="output-body" id="body-1"></div>
+            <div class="step-actions">
+              <button class="copy-btn" onclick="copyEl('body-1', this)">Copy</button>
+              <button class="btn-next" onclick="goToStep(2)">Research a Prospect →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             SIGNALS PANEL (appears after research)
+        ═══════════════════════════════════════ -->
+        <div class="signals-panel" id="signalsPanel">
+          <div class="signals-panel-header">
+            <div class="signals-panel-title">🔬 Real Signals Found</div>
+            <div id="toolCallsBadge" class="tool-calls-badge" style="display:none"></div>
+            <div id="dataQualityBadge" class="data-quality-badge dq-medium"></div>
+          </div>
+          <div class="signals-chips" id="signalChips"></div>
+          <div class="news-feed" id="newsFeed" style="display:none">
+            <div class="news-feed-label">Recent news</div>
+            <div id="newsItems"></div>
+          </div>
+          <div class="confidence-bar-wrap">
+            <span>Research confidence</span>
+            <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" style="width:0%"></div></div>
+            <span id="confidenceVal">0%</span>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             STEP 2 — PROSPECT RESEARCH
+        ═══════════════════════════════════════ -->
+        <div class="step-panel" id="panel-2">
+          <div class="ctx-banner" id="ctx-2"></div>
+          <div class="tool-form-panel">
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Company <span class="req">*</span></label>
+                <input type="text" id="s2-company" placeholder="e.g. Rippling">
+              </div>
+              <div class="field-group">
+                <label>Prospect's role <span class="req">*</span></label>
+                <input type="text" id="s2-role" placeholder="e.g. VP of Sales">
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Prospect's name <span style="color:var(--muted);font-weight:400">(optional — helps personalize)</span></label>
+              <input type="text" id="s2-name" placeholder="e.g. Marcus Webb">
+            </div>
+            <div class="field-group">
+              <label>Context you already have</label>
+              <textarea id="s2-ctx" rows="2" placeholder="e.g. Just raised Series C, expanding into EMEA, recently posted about SDR hiring challenges"></textarea>
+            </div>
+            <button class="btn btn-primary run-btn" id="runBtn2" onclick="runStep2()">Generate Intel Brief →</button>
+          </div>
+
+          <div class="step-output" id="out-2">
+            <div class="output-section-label">Pre-Call Intel Brief</div>
+            <div class="output-body" id="body-2"></div>
+            <div class="step-actions">
+              <button class="copy-btn" onclick="copyEl('body-2', this)">Copy</button>
+              <button class="btn-next" onclick="goToStep(3)">Build Outreach →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             STEP 3 — OUTREACH SUITE
+        ═══════════════════════════════════════ -->
+        <div class="step-panel" id="panel-3">
+          <div class="ctx-banner" id="ctx-3"></div>
+          <div class="tool-form-panel">
+            <div class="field-group">
+              <label>Personalization hook <span style="color:var(--muted);font-weight:400">(optional but powerful)</span></label>
+              <input type="text" id="s3-hook" placeholder="e.g. Just announced Series C, posted about scaling SDR capacity without blowing headcount budget">
+            </div>
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Tone</label>
+                <select id="s3-tone">
+                  <option value="direct and conversational">Direct & conversational</option>
+                  <option value="challenger — provocative but respectful">Challenger (provocative)</option>
+                  <option value="warm and empathetic">Warm & empathetic</option>
+                  <option value="professional and formal">Professional & formal</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Primary CTA</label>
+                <select id="s3-cta">
+                  <option value="15-minute call this week">15-min call this week</option>
+                  <option value="quick Zoom to share one specific idea">Quick Zoom (share one idea)</option>
+                  <option value="yes/no reply to qualify">Yes/no reply</option>
+                  <option value="async Loom walkthrough">Async Loom / video</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary run-btn" id="runBtn3" onclick="runStep3()">Generate Outreach Suite →</button>
+          </div>
+
+          <div class="step-output" id="out-3">
+            <div class="output-section-label">Outreach Suite — 3 Channels</div>
+            <div class="o-tabs" id="oTabs">
+              <button class="o-tab active" data-tab="email" onclick="switchOTab(this,'email')">✉️ Cold Email</button>
+              <button class="o-tab" data-tab="li" onclick="switchOTab(this,'li')">💼 LinkedIn</button>
+              <button class="o-tab" data-tab="call" onclick="switchOTab(this,'call')">📞 Call Opener</button>
+            </div>
+            <div class="o-tab-panel active" id="otab-email">
+              <div class="output-body" id="body-email"></div>
+            </div>
+            <div class="o-tab-panel" id="otab-li">
+              <div id="body-li"></div>
+            </div>
+            <div class="o-tab-panel" id="otab-call">
+              <div class="call-box">
+                <div class="call-box-header">📞 Cold Call Script</div>
+                <div class="call-box-body"><div class="output-body" id="body-call"></div></div>
+              </div>
+            </div>
+            <div class="step-actions">
+              <button class="copy-btn" id="copyOutreachBtn" onclick="copyActiveOutreach(this)">Copy current channel</button>
+              <button class="btn-next" onclick="goToStep(4)">Prepare for Objections →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══════════════════════════════════════
+             STEP 4 — OBJECTION HANDLING
+        ═══════════════════════════════════════ -->
+        <div class="step-panel" id="panel-4">
+          <div class="ctx-banner" id="ctx-4"></div>
+          <div class="tool-form-panel">
+            <div class="field-group">
+              <label>The objection — verbatim if possible <span class="req">*</span></label>
+              <textarea id="s4-obj" rows="3" placeholder='e.g. "We already have someone doing this internally" or "Not a great time — maybe next quarter"'></textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Where in the conversation?</label>
+                <select id="s4-stage">
+                  <option value="first cold email reply">Cold email reply</option>
+                  <option value="LinkedIn DM reply">LinkedIn reply</option>
+                  <option value="cold call (first 60 seconds)">Cold call (first 60 sec)</option>
+                  <option value="discovery call">Discovery call</option>
+                  <option value="post-demo / commercial stage">Post-demo / commercial</option>
+                  <option value="follow-up after silence">Follow-up after silence</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Objection type</label>
+                <select id="s4-type">
+                  <option value="timing">Timing / not now</option>
+                  <option value="competitor / internal solution">Already have something</option>
+                  <option value="budget / cost">Budget / price</option>
+                  <option value="authority / wrong person">Wrong person / authority</option>
+                  <option value="interest / relevance">Not interested / relevant</option>
+                  <option value="unknown — let the AI diagnose">Let AI diagnose</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary run-btn" id="runBtn4" onclick="runStep4()">Handle This Objection →</button>
+          </div>
+
+          <div class="step-output" id="out-4">
+            <div class="output-section-label">Objection Response</div>
+            <div class="output-body" id="body-4"></div>
+            <div class="step-actions">
+              <button class="copy-btn" onclick="copyEl('body-4', this)">Copy</button>
+              <button class="btn btn-primary" style="font-size:0.85rem;padding:10px 20px" onclick="clearAndRunAnother()">Handle another →</button>
+              <button class="btn-restart" onclick="restartWorkflow()">↺ New prospect</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /tool-page -->
+    </div>
+  </div>
+
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+
+  /* ────────────────────────────────────────────
+     STATE
+  ──────────────────────────────────────────── */
+  const S = {
+    product:'', persona:'', profile:'', diff:'', icpSummary:'',
+    company:'', role:'', name:'', ctx:'', intelBrief:'',
+    email:'', li:'', call:'',
+    // Enriched research data from the agentic backend
+    signals:[], newsItems:[], snapshot:'', painPoints:[], openers:[], objections:[],
+    winCondition:'', confidenceScore:0, qualityScore:0,
+    completedSteps: new Set()
+  };
+
+  let activeOutreachTab = 'email';
+
+  /* ────────────────────────────────────────────
+     STEP NAVIGATION
+  ──────────────────────────────────────────── */
+  function tryGoToStep(n) {
+    if (n === 1 || S.completedSteps.has(n-1)) goToStep(n);
+  }
+
+  function goToStep(n) {
+    S.currentStep = n;
+    // Panels
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`panel-${n}`).classList.add('active');
+    // Indicators
+    for (let i = 1; i <= 4; i++) {
+      const num = document.getElementById(`snum-${i}`);
+      const lbl = document.getElementById(`slabel-${i}`);
+      const item = document.getElementById(`stepitem-${i}`);
+      num.classList.remove('active','done');
+      lbl.classList.remove('active','done');
+      if (i < n)      { num.classList.add('done'); num.textContent='✓'; lbl.classList.add('done'); }
+      else if (i===n) { num.classList.add('active'); num.textContent=i; lbl.classList.add('active'); }
+      else            { num.textContent=i; }
+      // Clickable only if unlocked
+      item.classList.toggle('clickable', i===1 || S.completedSteps.has(i-1));
+    }
+    // Connectors
+    for (let i = 1; i <= 3; i++) {
+      const c = document.getElementById(`conn-${i}-${i+1}`);
+      if (c) c.classList.toggle('done', n > i);
+    }
+    // Context banners
+    renderCtx(n);
+    // Prospect card
+    updateProspectCard();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderCtx(n) {
+    const configs = {
+      2: () => S.product ? `<strong>Selling:</strong> ${trunc(S.product,60)}<span class="ctx-divider">|</span><strong>Target:</strong> ${S.persona}` : null,
+      3: () => S.company ? `<strong>Prospect:</strong> ${S.name||S.role} at ${S.company}<span class="ctx-divider">|</span><strong>Product:</strong> ${trunc(S.product,50)}` : null,
+      4: () => S.company ? `<strong>Prospect:</strong> ${S.name||S.role} at ${S.company}<span class="ctx-divider">|</span><strong>Product:</strong> ${trunc(S.product,50)}` : null
+    };
+    const el = document.getElementById(`ctx-${n}`);
+    if (!el) return;
+    const fn = configs[n];
+    if (fn) {
+      const html = fn();
+      if (html) { el.innerHTML = html; el.style.display = 'block'; }
+    }
+  }
+
+  function updateProspectCard() {
+    const card = document.getElementById('prospectCard');
+    if (!S.company) { card.style.display='none'; return; }
+    const status = S.completedSteps.has(3)
+      ? `<span class="status-dot"></span>Outreach ready`
+      : S.completedSteps.has(2) ? `<span class="status-dot" style="background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.15)"></span>Intel ready`
+      : '';
+    const fields = [
+      S.company && { k:'Company', v: S.company },
+      S.role    && { k:'Role',    v: S.role },
+      S.name    && { k:'Name',    v: S.name },
+      status    && { k:'Status',  v: status }
+    ].filter(Boolean);
+    document.getElementById('prospectFields').innerHTML = fields.map(f =>
+      `<div class="prospect-field"><div class="pf-key">${f.k}</div><div class="pf-val">${f.v}</div></div>`
+    ).join('');
+    card.style.display = 'block';
+  }
+
+  /* ────────────────────────────────────────────
+     STEP 1 — ICP & SETUP  (still uses claude-proxy — no external data needed)
+  ──────────────────────────────────────────── */
+  async function runStep1() {
+    if (isGated()) { showGateModal(); return; }
+    const product = v('s1-product'), persona = v('s1-persona');
+    if (!product||!persona) { alert('Fill in your product and target persona.'); return; }
+    S.product=product; S.persona=persona;
+    S.profile=v('s1-profile'); S.diff=v('s1-diff');
+
+    const SYS = `You are a senior B2B GTM strategist briefing an outbound team. Given a product, persona, and differentiator, create a sharp ICP and positioning guide.
+
+Format:
+## ICP Summary
+
+**Who they are:** [1-2 sentence definition of the ideal company + buyer]
+
+**Firmographics:** [Size range, stage, industry, geography — be specific]
+
+**Buying triggers:** [Top 3 signals that mean they're actively in-market — not generic, tied to this product]
+
+**Core pains we solve:** [3 specific pains, each tied to what we sell in one sentence]
+
+**Positioning angle:** [The single strongest hook for this persona — lead with pain, not product]
+
+**Don't say:** [2 phrases that immediately lose this buyer's trust — be specific]
+
+**Outreach hook:** [One sharp opening line that earns genuine attention from this persona]
+
+Be specific and direct. No marketing language.`;
+
+    const msg = `Product: ${product}\nPersona: ${persona}\nCompany profile: ${S.profile||'n/a'}\nDifferentiator: ${S.diff||'n/a'}`;
+    await runGenericStep(1, SYS, msg, 'Mapping your ICP...', (result) => {
+      S.icpSummary = result;
+      renderStepOutput(1, result);
+    });
+  }
+
+  /* ────────────────────────────────────────────
+     STEP 2 — AGENTIC PROSPECT RESEARCH
+     Calls /.netlify/functions/bdr-research which:
+       • Fetches real news from Google News RSS
+       • Scrapes the company homepage for tech/signals
+       • Searches for job postings
+       • Runs a Claude tool_use loop (up to 6 turns)
+       • Returns structured JSON with real signals
+  ──────────────────────────────────────────── */
+  async function runStep2() {
+    if (isGated()) { showGateModal(); return; }
+    const company = v('s2-company'), role = v('s2-role');
+    if (!company||!role) { alert('Enter the company name and prospect role.'); return; }
+    S.company=company; S.role=role;
+    S.name=v('s2-name'); S.ctx=v('s2-ctx');
+
+    const btn = document.getElementById('runBtn2');
+    btn.disabled = true; btn.textContent = 'Researching…';
+
+    // Animate the loading message to show it's doing real work
+    const msgs = [
+      'Fetching company news…',
+      'Scraping homepage signals…',
+      'Searching job postings…',
+      'Running agentic research loop…',
+      'Synthesising intel brief…'
+    ];
+    let msgIdx = 0;
+    const msgEl = document.createElement('div');
+    msgEl.className = 'thinking-wrap';
+    msgEl.innerHTML = `<div class="spinner"></div><div class="thinking-msg" id="researchMsg">${msgs[0]}</div>`;
+    const outEl = document.getElementById('out-2');
+    outEl.style.display = 'block';
+    document.getElementById('body-2').innerHTML = '';
+    outEl.querySelector('.output-section-label').after(msgEl);
+    const ticker = setInterval(() => {
+      msgIdx = (msgIdx + 1) % msgs.length;
+      const el = document.getElementById('researchMsg');
+      if (el) el.textContent = msgs[msgIdx];
+    }, 2800);
+
+    try {
+      const data = await callAgenticAPI('/.netlify/functions/bdr-research', {
+        company, role,
+        name: S.name,
+        product: S.product,
+        persona: S.persona,
+        context: S.ctx
+      });
+
+      clearInterval(ticker);
+      msgEl.remove();
+
+      // Store enriched state
+      S.signals     = data.signals      || [];
+      S.newsItems   = data.news_items   || [];
+      S.snapshot    = data.company_snapshot || '';
+      S.painPoints  = data.what_matters_to_role || [];
+      S.openers     = data.openers      || [];
+      S.objections  = data.likely_objections || [];
+      S.winCondition= data.win_condition || '';
+      S.confidenceScore = data.confidence_score || 0;
+
+      // Render signals panel
+      renderSignalsPanel(data);
+
+      // Render structured intel brief
+      renderIntelBrief(data);
+
+      incrementRuns(); updateRunBadge();
+      S.completedSteps.add(2);
+      updateProspectCard();
+      if (isGated()) setTimeout(showGateModal, 1500);
+
+    } catch(e) {
+      clearInterval(ticker);
+      msgEl.remove();
+      // Fallback: if new endpoint not available, use generic call
+      if (e.message.includes('404') || e.message.includes('not found')) {
+        await runGenericStep(2, buildFallbackResearchPrompt(company, role), '', 'Researching…', (result) => {
+          S.intelBrief = result;
+          renderStepOutput(2, result);
+          updateProspectCard();
+        });
+        return;
+      }
+      alert('Research error: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Generate Intel Brief →';
+    }
+  }
+
+  function renderSignalsPanel(data) {
+    const panel = document.getElementById('signalsPanel');
+    panel.style.display = 'block';
+
+    // Quality badge
+    const dq = data.data_quality || 'medium';
+    const dqEl = document.getElementById('dataQualityBadge');
+    dqEl.className = `data-quality-badge dq-${dq}`;
+    dqEl.textContent = dq + ' quality';
+
+    // Tool calls badge
+    if (data._meta?.tool_calls) {
+      const tcEl = document.getElementById('toolCallsBadge');
+      tcEl.style.display = 'inline-flex';
+      tcEl.textContent = `⚡ ${data._meta.tool_calls} tool calls · ${(data._meta.elapsed_ms/1000).toFixed(1)}s`;
+    }
+
+    // Signal chips
+    const chipsEl = document.getElementById('signalChips');
+    const ICONS = { funding:'💰', hiring:'📋', news:'📰', product:'🚀', risk:'⚠️', tech:'🔧' };
+    chipsEl.innerHTML = (data.signals || []).map(s => {
+      const icon = ICONS[s.type] || '📌';
+      const tooltip = `${s.detail} — ${s.relevance}`;
+      return `<span class="sig-chip ${s.type}" data-tooltip="${escapeHtml(tooltip)}">${icon} ${escapeHtml(s.label)}</span>`;
+    }).join('') || '<span style="color:var(--muted);font-size:0.8rem">No structured signals found — check the intel brief below.</span>';
+
+    // News feed
+    const news = data.news_items || [];
+    if (news.length > 0) {
+      const newsFeed = document.getElementById('newsFeed');
+      newsFeed.style.display = 'block';
+      document.getElementById('newsItems').innerHTML = news.slice(0,5).map(n =>
+        `<div class="news-item">
+          <div class="news-dot"></div>
+          <div class="news-headline">${escapeHtml(n.headline)}</div>
+          <div class="news-date">${n.date || ''}</div>
+        </div>`
+      ).join('');
+    }
+
+    // Confidence bar
+    const score = data.confidence_score || 0;
+    document.getElementById('confidenceFill').style.width = score + '%';
+    document.getElementById('confidenceVal').textContent = score + '%';
+  }
+
+  function renderIntelBrief(data) {
+    const el = document.getElementById('out-2');
+    el.style.display = 'block';
+
+    const sections = [];
+    if (data.company_snapshot) {
+      sections.push(`<h2>Company Snapshot</h2><p>${escapeHtml(data.company_snapshot)}</p>`);
+    }
+    if (data.what_matters_to_role?.length) {
+      sections.push(`<h2>What Matters to This ${escapeHtml(S.role)} Right Now</h2><ul>${data.what_matters_to_role.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
+    }
+    if (data.pain_points?.length) {
+      sections.push(`<h2>Where We Fit</h2><ul>${data.pain_points.map(p=>`<li>${escapeHtml(p)}</li>`).join('')}</ul>`);
+    }
+    if (data.openers?.length) {
+      sections.push(`<h2>Conversation Openers</h2><ul>${data.openers.map(o=>`<li>${escapeHtml(o)}</li>`).join('')}</ul>`);
+    }
+    if (data.likely_objections?.length) {
+      sections.push(`<h2>Likely Objections</h2><ul>${data.likely_objections.map(o=>`<li><strong>${escapeHtml(o.objection)}</strong> — ${escapeHtml(o.counter)}</li>`).join('')}</ul>`);
+    }
+    if (data.win_condition) {
+      sections.push(`<h2>What "Win" Looks Like</h2><p>${escapeHtml(data.win_condition)}</p>`);
+    }
+
+    document.getElementById('body-2').innerHTML = sections.join('') ||
+      '<p style="color:var(--muted)">Research complete — see signals above.</p>';
+
+    if (data.research_sources?.length) {
+      document.getElementById('body-2').innerHTML +=
+        `<p style="font-size:0.72rem;color:var(--muted);margin-top:1rem;font-family:var(--font-mono)">Sources: ${data.research_sources.join(' · ')}</p>`;
+    }
+  }
+
+  function buildFallbackResearchPrompt(company, role) {
+    return `You are a senior B2B sales strategist. Produce a sharp pre-call intel brief for a rep selling "${S.product}" to ${role} at ${company}. Cover: company snapshot, what matters to this role, where our product fits, 2 conversation openers, 2 likely objections with counters, and what winning looks like for them. Be specific; use known facts about ${company} where possible.`;
+  }
+
+  /* ────────────────────────────────────────────
+     STEP 3 — OUTREACH GENERATION
+     Calls /.netlify/functions/bdr-generate which:
+       • Picks strongest signals as personalisation anchors
+       • Generates email + LinkedIn + call in parallel
+       • Runs a quality-check pass (score + auto-rewrite if < 65)
+  ──────────────────────────────────────────── */
+  async function runStep3() {
+    if (isGated()) { showGateModal(); return; }
+    const hook = v('s3-hook'), tone = v('s3-tone'), cta = v('s3-cta');
+
+    const btn = document.getElementById('runBtn3');
+    btn.disabled = true; btn.textContent = 'Generating outreach…';
+    document.getElementById('body-email').innerHTML =
+      `<div class="thinking-wrap"><div class="spinner"></div><div class="thinking-msg">Building personalised outreach using ${S.signals.length} real signals…</div></div>`;
+
+    try {
+      const data = await callAgenticAPI('/.netlify/functions/bdr-generate', {
+        company: S.company, role: S.role, name: S.name,
+        product: S.product, persona: S.persona,
+        signals: S.signals, snapshot: S.snapshot,
+        pain_points: S.painPoints, openers: S.openers,
+        tone, cta, hook
+      });
+
+      // Render email
+      document.getElementById('body-email').innerHTML = fmtEmail(data.email || '');
+
+      // Quality score badge on the email tab
+      if (data.quality?.score) {
+        S.qualityScore = data.quality.score;
+        const q = data.quality.score;
+        const cls = q>=80 ? 'high' : q>=60 ? 'medium' : 'low';
+        const badge = document.getElementById('oTabs');
+        if (badge) {
+          const existing = badge.querySelector('.quality-badge');
+          if (existing) existing.remove();
+          const b = document.createElement('span');
+          b.className = `quality-badge ${cls}`;
+          b.style.cssText = 'margin-left:auto;align-self:center';
+          b.textContent = `✦ Quality ${q}/100`;
+          if (data._meta?.rewritten) b.title = 'Auto-rewritten to improve quality';
+          badge.appendChild(b);
+        }
+      }
+
+      // LinkedIn
+      renderLinkedin(data.linkedin || '');
+
+      // Call script
+      document.getElementById('body-call').innerHTML = fmt(data.call_script || '');
+
+      // Signals used callout
+      if (data.signals_used?.length) {
+        const note = document.createElement('div');
+        note.style.cssText = 'background:var(--light-blue);border-radius:6px;padding:0.6rem 1rem;margin-top:0.75rem;font-size:0.78rem;color:var(--navy)';
+        note.innerHTML = `<strong>Personalised using:</strong> ${data.signals_used.map(s=>`<span class="sig-chip ${s.type}" style="font-size:0.68rem">${s.label}</span>`).join(' ')}`;
+        document.getElementById('body-email').appendChild(note);
+      }
+
+      renderStepOutput(3, null);
+      incrementRuns(); updateRunBadge();
+      S.completedSteps.add(3);
+      updateProspectCard();
+      if (isGated()) setTimeout(showGateModal, 1500);
+
+    } catch(e) {
+      // Fallback to generic generation
+      if (e.message.includes('404') || e.message.includes('not found')) {
+        const SYS = `You are an expert B2B outbound copywriter. Generate three outreach assets.
+Prospect: ${S.name||S.role} at ${S.company}. Product: ${S.product}. Signals: ${S.signals.slice(0,2).map(s=>s.label).join(', ')||'ICP pain points'}.
+Tone: ${tone}. CTA: ${cta}.
+Output: ===EMAIL=== [subject + body] ===LINKEDIN=== [note] ===CALL=== [opener+transition+question]`;
+        await runGenericStep(3, SYS, 'Generate now.', 'Writing outreach…', (result) => {
+          parseAndRenderOutreachFallback(result);
+          renderStepOutput(3, null);
+          updateProspectCard();
+        }, 2000);
+        return;
+      }
+      alert('Generation error: ' + e.message);
+      document.getElementById('body-email').innerHTML = '';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Generate Outreach Suite →';
+    }
+  }
+
+  function parseAndRenderOutreachFallback(text) {
+    const get = key => {
+      const m = text.match(new RegExp(`===${key}===\\s*([\\s\\S]*?)(?====|$)`, 'i'));
+      return m ? m[1].trim() : '';
+    };
+    document.getElementById('body-email').innerHTML = fmtEmail(get('EMAIL') || text);
+    renderLinkedin(get('LINKEDIN'));
+    document.getElementById('body-call').innerHTML = fmt(get('CALL'));
+  }
+
+  function fmtEmail(text) {
+    const m = text.match(/^Subject:\s*(.+)$/m);
+    if (!m) return fmt(text);
+    const subject = m[1];
+    const body = text.replace(/^Subject:.*$/m,'').trim();
+    return `<div style="background:var(--light-blue);border-radius:6px;padding:0.6rem 0.875rem;margin-bottom:0.75rem;font-size:0.8rem;color:var(--navy)"><span style="font-family:var(--font-mono);font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted)">Subject line</span><br><strong>${escapeHtml(subject)}</strong></div>${fmt(body)}`;
+  }
+
+  function renderLinkedin(text) {
+    const charCount = (text||'').length;
+    document.getElementById('body-li').innerHTML = text
+      ? `<div class="linkedin-box">${escapeHtml(text)}</div><div class="char-count ${charCount>270?'warn':''}">${charCount} / 300 characters</div>`
+      : '<p style="color:var(--muted);font-size:0.875rem">No LinkedIn note generated.</p>';
+  }
+
+  function switchOTab(btn, tab) {
+    activeOutreachTab = tab;
+    document.querySelectorAll('.o-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.o-tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`otab-${tab}`).classList.add('active');
+  }
+
+  function copyActiveOutreach(btn) {
+    const el = document.getElementById(`otab-${activeOutreachTab}`);
+    navigator.clipboard.writeText(el ? el.innerText : '');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy current channel', 2000);
+  }
+
+  /* ────────────────────────────────────────────
+     STEP 4 — CONTEXT-AWARE OBJECTION HANDLING
+     Calls /.netlify/functions/bdr-objection which:
+       • Classifies the objection (fast Haiku call)
+       • Pulls a hard-coded playbook for that class
+       • Generates specific response with full prospect context
+       • Returns structured JSON rendered as cards
+  ──────────────────────────────────────────── */
+  async function runStep4() {
+    if (isGated()) { showGateModal(); return; }
+    const obj = v('s4-obj');
+    if (!obj) { alert('Enter the objection you received.'); return; }
+
+    const btn = document.getElementById('runBtn4');
+    btn.disabled = true; btn.textContent = 'Diagnosing…';
+    document.getElementById('out-4').style.display = 'block';
+    document.getElementById('body-4').innerHTML =
+      `<div class="thinking-wrap"><div class="spinner"></div><div class="thinking-msg">Classifying objection · running playbook…</div></div>`;
+
+    try {
+      const data = await callAgenticAPI('/.netlify/functions/bdr-objection', {
+        objection: obj,
+        product: S.product,
+        company: S.company,
+        role: S.role,
+        stage: v('s4-stage'),
+        signals: S.signals
+      });
+
+      renderObjectionCards(data);
+      incrementRuns(); updateRunBadge();
+      S.completedSteps.add(4);
+      if (isGated()) setTimeout(showGateModal, 1500);
+
+    } catch(e) {
+      if (e.message.includes('404') || e.message.includes('not found')) {
+        // Fallback
+        const SYS = `Sales coach. Objection: "${obj}". Seller: ${S.product}. Prospect: ${S.role||'prospect'} at ${S.company||'company'}. Stage: ${v('s4-stage')}.
+Give: What they're really saying | How to respond (specific, 3-5 sentences) | The move-forward question | 2 things NOT to do | Contingency.`;
+        await runGenericStep(4, SYS, '', 'Diagnosing…', (result) => {
+          document.getElementById('body-4').innerHTML = fmt(result);
+        });
+        return;
+      }
+      document.getElementById('body-4').innerHTML = `<p style="color:var(--muted)">Error: ${e.message}</p>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Handle This Objection →';
+    }
+  }
+
+  function renderObjectionCards(data) {
+    const TYPE_LABELS = {
+      timing:'⏰ Timing', competition:'⚔️ Competition', budget:'💰 Budget',
+      authority:'🏢 Authority', interest:'😐 Interest'
+    };
+    const typeLabel = TYPE_LABELS[data.objection_type] || data.objection_type || 'Objection';
+
+    const cards = [];
+
+    // Type badge
+    cards.push(`<div style="margin-bottom:0.75rem"><span class="sig-chip ${data.objection_type||'news'}">${typeLabel}</span>${data._meta?.playbook_used ? ` <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--muted)">playbook: ${data._meta.playbook_used}</span>` : ''}</div>`);
+
+    if (data.real_meaning) {
+      cards.push(`<div class="obj-card"><div class="obj-card-label">What they're really saying</div><div class="obj-card-body">${escapeHtml(data.real_meaning)}</div></div>`);
+    }
+    if (data.response) {
+      cards.push(`<div class="obj-card highlight"><div class="obj-card-label">How to respond</div><div class="obj-card-body">${escapeHtml(data.response)}</div></div>`);
+    }
+    if (data.move_forward_question) {
+      cards.push(`<div class="obj-card" style="border-color:#10b981;background:#f0fdf4"><div class="obj-card-label" style="color:#065f46">The move-forward question</div><div class="obj-card-body"><strong>${escapeHtml(data.move_forward_question)}</strong></div></div>`);
+    }
+    if (data.dont_do?.length) {
+      cards.push(`<div class="obj-card warning"><div class="obj-card-label">What NOT to do</div><ul class="obj-dont-list">${data.dont_do.map(d=>`<li>${escapeHtml(d)}</li>`).join('')}</ul></div>`);
+    }
+    const bottom = [];
+    if (data.if_they_push_back) bottom.push(`<div class="obj-card"><div class="obj-card-label">If they push back again</div><div class="obj-card-body">${escapeHtml(data.if_they_push_back)}</div></div>`);
+    if (data.confidence_signal) bottom.push(`<div class="obj-card"><div class="obj-card-label">Confidence signal to offer</div><div class="obj-card-body">${escapeHtml(data.confidence_signal)}</div></div>`);
+    cards.push(...bottom);
+
+    document.getElementById('body-4').innerHTML = `<div class="obj-cards">${cards.join('')}</div>`;
+  }
+
+  /* ────────────────────────────────────────────
+     MISC ACTIONS
+  ──────────────────────────────────────────── */
+  function clearAndRunAnother() {
+    document.getElementById('s4-obj').value = '';
+    document.getElementById('out-4').style.display = 'none';
+    document.getElementById('s4-obj').focus();
+  }
+
+  function restartWorkflow() {
+    S.completedSteps.clear();
+    Object.assign(S, {
+      product:'', persona:'', profile:'', diff:'', icpSummary:'',
+      company:'', role:'', name:'', ctx:'', intelBrief:'',
+      email:'', li:'', call:'',
+      signals:[], newsItems:[], snapshot:'', painPoints:[], openers:[], objections:[]
+    });
+    document.querySelectorAll('.step-output').forEach(el => el.style.display='none');
+    document.querySelectorAll('.ctx-banner').forEach(el => el.style.display='none');
+    document.getElementById('prospectCard').style.display = 'none';
+    document.getElementById('signalsPanel').style.display = 'none';
+    document.getElementById('signalChips').innerHTML = '';
+    document.getElementById('newsItems').innerHTML = '';
+    document.getElementById('newsFeed').style.display = 'none';
+    document.getElementById('toolCallsBadge').style.display = 'none';
+    goToStep(1);
+  }
+
+  /* ────────────────────────────────────────────
+     API HELPERS
+  ──────────────────────────────────────────── */
+
+  // Call the new agentic Netlify functions
+  async function callAgenticAPI(endpoint, payload) {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) {
+      const errText = await res.text().catch(() => res.statusText);
+      throw new Error(`${res.status}: ${errText}`);
+    }
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    return data;
+  }
+
+  // Fallback: original simple Claude proxy (used for step 1 and as fallback)
+  async function runGenericStep(step, system, userMsg, loadingMsg, onSuccess, maxTokens) {
+    const btn = document.getElementById(`runBtn${step}`);
+    const btnLabels = ['','Generate ICP & Positioning →','Generate Intel Brief →','Generate Outreach Suite →','Handle This Objection →'];
+    btn.disabled = true; btn.textContent = loadingMsg;
+    const outEl = document.getElementById(`out-${step}`);
+    const bodyId = step === 3 ? 'body-email' : `body-${step}`;
+    if (outEl.style.display !== 'none') {
+      document.getElementById(bodyId).innerHTML =
+        `<div class="thinking-wrap"><div class="spinner"></div><div class="thinking-msg">${loadingMsg}</div></div>`;
+    }
+    try {
+      const res = await fetch('/.netlify/functions/claude-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001',
+          max_tokens: maxTokens || 1600,
+          system,
+          messages: [{ role: 'user', content: userMsg || 'Generate now.' }]
+        })
+      });
+      if (!res.ok) throw new Error('API error — please try again.');
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message || 'API error');
+      const result = data.content[0].text;
+      incrementRuns(); updateRunBadge();
+      onSuccess(result);
+      S.completedSteps.add(step);
+      if (isGated()) setTimeout(showGateModal, 1500);
+    } catch(e) {
+      alert('Error: ' + e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = btnLabels[step];
+    }
+  }
+
+  function renderStepOutput(step, text) {
+    const el = document.getElementById(`out-${step}`);
+    el.style.display = 'block';
+    if (text !== null && step !== 3) {
+      document.getElementById(`body-${step}`).innerHTML = fmt(text);
+    }
+  }
+
+  /* ────────────────────────────────────────────
+     FORMATTING UTILITIES
+  ──────────────────────────────────────────── */
+  function fmt(text) {
+    if (!text) return '';
+    return text
+      .replace(/^### (.+)$/gm,'<h3>$1</h3>')
+      .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+      .replace(/^# (.+)$/gm,'<h1>$1</h1>')
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/^- (.+)$/gm,'<li>$1</li>')
+      .replace(/(<li>.*<\/li>\n?)+/g,'<ul>$&</ul>')
+      .replace(/\n\n/g,'</p><p>')
+      .trim();
+  }
+
+  function escapeHtml(t) {
+    return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function v(id)      { return document.getElementById(id)?.value?.trim() || ''; }
+  function trunc(s,n) { return s.length > n ? s.slice(0,n)+'…' : s; }
+
+  function copyEl(id, btn) {
+    const el = document.getElementById(id);
+    navigator.clipboard.writeText(el ? el.innerText : '');
+    if (btn) { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000); }
+  }
+
+  </script>
+</body>
+</html>
