@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salesforce Apex Agent — Debug & Write Apex Code | Unwind GTM</title>
+  <meta name="description" content="Debug broken Apex code or write new Apex triggers, classes and flows from plain English. Free AI tool for Salesforce admins and developers.">
+  <meta name="keywords" content="Salesforce Apex debugger, Apex code generator, SFDC Apex AI, Salesforce admin tool, Apex trigger writer, fix Apex errors">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/apex-agent.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: var(--space-md); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .mode-tab { flex: 1; padding: 10px 16px; background: var(--bg-light); border: none; cursor: pointer; font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; color: var(--muted); transition: all var(--transition); text-align: center; }
+    .mode-tab.active { background: var(--blue); color: white; }
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+    .code-output-wrap { background: #282c34; border-radius: 8px; overflow: hidden; margin-top: var(--space-sm); }
+    .code-output-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: #21252b; }
+    .code-lang-label { font-family: var(--font-mono); font-size: 0.65rem; color: #abb2bf; letter-spacing: 0.1em; text-transform: uppercase; }
+    .copy-code-btn { background: none; border: 1px solid #abb2bf; border-radius: 4px; color: #abb2bf; font-size: 0.7rem; padding: 3px 10px; cursor: pointer; font-family: var(--font-mono); transition: all 0.2s; }
+    .copy-code-btn:hover { background: #abb2bf; color: #282c34; }
+    .code-output-wrap pre { margin: 0; padding: 1.25rem; max-height: 500px; overflow-y: auto; }
+    .code-output-wrap code { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; }
+    .explanation-block { background: var(--bg-light); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-top: var(--space-sm); }
+    .explanation-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.75rem; }
+    .explanation-body { font-size: 0.875rem; color: var(--muted); line-height: 1.75; }
+    .explanation-body h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--navy); margin: 0.75rem 0 0.3rem; }
+    .explanation-body ul { padding-left: 1.2rem; }
+    .explanation-body li { margin-bottom: 0.3rem; }
+    .tool-body-apex { display: flex; flex-direction: column; gap: var(--space-md); }
+    .warning-badge { background: #FFF8E1; border: 1px solid #FFD54F; border-radius: 6px; padding: 8px 14px; font-size: 0.8rem; color: #795548; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .code-file-tab { background: #3a3f4b; border: none; color: #abb2bf; padding: 5px 14px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.7rem; cursor: pointer; transition: all 0.2s; }
+    .code-file-tab.active { background: #528bff; color: white; }
+    .code-tab-panel { display: none; }
+    .code-tab-panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="content-layer">
+      <div class="tool-page" style="max-width:820px">
+        <a href="../index.html" class="tool-back">← All Agents</a>
+        <div class="tool-header">
+          <span class="tool-emoji">⚡</span>
+          <div>
+            <div class="tool-cat">Salesforce / RevOps</div>
+            <h1 class="tool-title">Apex Agent</h1>
+            <p class="tool-subtitle">Every small Salesforce fix that has to wait on developer bandwidth is a morning lost — a broken report, a stuck trigger, a rep re-entering data by hand because the automation silently failed. This agent gives admins a way to get a full diagnosis on broken Apex code, or write new triggers, classes, and batch jobs from plain English — so the fix happens today, not whenever it reaches the top of someone else's backlog.</p>
+          </div>
+        </div>
+
+        <div class="mode-tabs">
+          <button class="mode-tab active" onclick="switchMode('debug')">🔍 Debug Existing Code</button>
+          <button class="mode-tab" onclick="switchMode('write')">✍️ Write New Apex</button>
+        </div>
+
+        <div class="tool-body-apex">
+          <!-- DEBUG MODE -->
+          <div class="mode-panel active" id="panel-debug">
+            <div class="tool-form-panel">
+              <div class="warning-badge">⚠️ Never paste code containing real customer data, PII, or production credentials.</div>
+              <div class="field-group">
+                <label>Paste your Apex code <span class="req">*</span></label>
+                <textarea id="debug-code" rows="10" style="font-family:var(--font-mono);font-size:0.82rem" placeholder="public class MyTriggerHandler {
+    public static void handleBeforeInsert(List&lt;Opportunity&gt; newOpps) {
+        for(Opportunity opp : newOpps) {
+            // your code here
+        }
+    }
+}"></textarea>
+              </div>
+              <div class="field-group">
+                <label>Error message or problem description <span class="req">*</span></label>
+                <textarea id="debug-error" rows="3" placeholder="e.g. System.NullPointerException: Attempt to de-reference a null object at line 12&#10;or: The trigger runs but doesn't update the related Account fields correctly"></textarea>
+              </div>
+              <div class="field-group">
+                <label>Context (optional but helps)</label>
+                <input type="text" id="debug-context" placeholder="e.g. Trigger on Opportunity, before insert. Trying to auto-populate Close Date based on Stage.">
+              </div>
+              <button class="btn btn-primary run-btn" id="runBtnDebug" onclick="runDebug()">Debug My Code →</button>
+            </div>
+          </div>
+
+          <!-- WRITE MODE -->
+          <div class="mode-panel" id="panel-write">
+            <div class="tool-form-panel">
+              <div class="field-group">
+                <label>What do you need the code to do? <span class="req">*</span></label>
+                <textarea id="write-requirement" rows="4" placeholder="e.g. Write a trigger on the Contact object that fires before insert and update. When a Contact's Email field is blank, it should look up the related Account's website domain and set the Email to firstname.lastname@accountdomain.com"></textarea>
+              </div>
+              <div class="field-group">
+                <label>Object(s) involved <span class="req">*</span></label>
+                <input type="text" id="write-objects" placeholder="e.g. Opportunity, Account, Contact — or custom objects like Project__c">
+              </div>
+              <div class="field-group">
+                <label>Type of code needed</label>
+                <select id="write-type">
+                  <option value="Apex Trigger with handler class (best practice)">Trigger + Handler class (best practice)</option>
+                  <option value="Apex Trigger (simple, single file)">Trigger only (simple)</option>
+                  <option value="Apex Class">Apex Class</option>
+                  <option value="Apex Batch class">Batch Apex</option>
+                  <option value="Apex Scheduled class">Scheduled Apex</option>
+                  <option value="SOQL query">SOQL Query</option>
+                  <option value="Apex Test class">Test Class</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Any constraints or existing code to be aware of?</label>
+                <textarea id="write-constraints" rows="2" placeholder="e.g. We already have a trigger on Opportunity — please use our TriggerHandler framework. Avoid recursive triggers."></textarea>
+              </div>
+              <button class="btn btn-primary run-btn" id="runBtnWrite" onclick="runWrite()">Write Apex Code →</button>
+            </div>
+          </div>
+
+          <!-- OUTPUT -->
+          <div id="outputSection" style="display:none">
+            <div class="explanation-block">
+              <div class="explanation-label">Analysis & Explanation</div>
+              <div class="explanation-body" id="explanationBody"></div>
+            </div>
+            <div class="code-output-wrap" id="codeWrap" style="display:none">
+              <div class="code-output-header">
+                <span class="code-lang-label">Apex</span>
+                <button class="copy-code-btn" onclick="copyCode()">Copy Code</button>
+              </div>
+              <pre><code class="language-java" id="codeBody"></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM_DEBUG = `You are a senior Salesforce developer and architect with 15+ years of Apex experience. You specialise in debugging Apex code for admins and developers who may not have deep programming backgrounds.
+
+When given broken or misbehaving Apex code:
+
+1. DIAGNOSE: Identify every issue — syntax errors, logic bugs, governor limit violations, null pointer risks, bulkification problems, SOQL inside loops, missing error handling, or missing test coverage considerations.
+
+2. EXPLAIN: For each issue, explain in plain English WHY it's a problem. Assume the reader is a Salesforce admin who understands the platform but is not a developer.
+
+3. FIX: Provide the complete corrected code — not just the changed lines, the full working version.
+
+4. BEST PRACTICES: Note any Salesforce best practices the code violates, even if they're not causing the current error (governor limits, bulkification, trigger frameworks, separation of concerns).
+
+Format your response as:
+
+## What's Wrong
+[Numbered list of issues found, plain English explanation of each]
+
+## Why This Matters
+[Briefly explain the impact — will this fail in production? Only in bulk? Under certain conditions?]
+
+## Fixed Code
+\`\`\`apex
+[Complete corrected code here]
+\`\`\`
+
+## What Changed
+[Bullet list of specific changes made and why]
+
+## Watch Out For
+[Any remaining risks, edge cases, or improvements recommended for a future iteration]
+
+Be specific. Reference line numbers where relevant. Never be vague about what went wrong.`;
+
+    const SYSTEM_WRITE = `You are a senior Salesforce developer and architect with 15+ years of Apex experience. You write clean, production-ready Apex code that follows Salesforce best practices.
+
+When asked to write Apex code:
+
+1. DESIGN FIRST: Briefly explain your approach and any design decisions (trigger framework choice, bulkification strategy, error handling approach).
+
+2. WRITE: Produce complete, production-ready code with:
+   - Proper bulkification (never SOQL/DML inside loops)
+   - Null-safe navigation
+   - Clear, descriptive variable and method names
+   - Inline comments explaining non-obvious logic
+   - Proper error handling
+   - Governor limit awareness
+
+3. EXPLAIN: After the code, explain how to deploy it and any dependencies.
+
+Format your response as:
+
+## Approach
+[2-3 sentences on your design approach and key decisions]
+
+## Code
+\`\`\`apex
+[Complete production-ready code]
+\`\`\`
+
+## How to Deploy
+[Step-by-step deployment instructions for a Salesforce admin]
+
+## Test This By
+[Specific test scenarios to verify it works correctly]
+
+## Limitations & Next Steps
+[What this version doesn't handle, and what a Phase 2 might include]
+
+Write code you'd be proud to put in a production org. No shortcuts.`;
+
+    let currentMode = 'debug';
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach((t, i) => t.classList.toggle('active', (i === 0) === (mode === 'debug')));
+      document.getElementById('panel-debug').classList.toggle('active', mode === 'debug');
+      document.getElementById('panel-write').classList.toggle('active', mode === 'write');
+      document.getElementById('outputSection').style.display = 'none';
+    }
+
+    async function runDebug() {
+      if (isGated()) { showGateModal(); return; }
+      const code = document.getElementById('debug-code').value.trim();
+      const error = document.getElementById('debug-error').value.trim();
+      if (!code || !error) { alert('Please paste your code and describe the error.'); return; }
+      const context = document.getElementById('debug-context').value.trim();
+      const userMsg = `Context: ${context || 'Not provided'}\n\nError/Problem: ${error}\n\nCode to debug:\n\`\`\`apex\n${code}\n\`\`\``;
+      await runAgent(SYSTEM_DEBUG, userMsg, 'runBtnDebug', 'Debugging...', 2000);
+    }
+
+    async function runWrite() {
+      if (isGated()) { showGateModal(); return; }
+      const req = document.getElementById('write-requirement').value.trim();
+      const objects = document.getElementById('write-objects').value.trim();
+      if (!req || !objects) { alert('Please describe what you need and which objects are involved.'); return; }
+      const type = document.getElementById('write-type').value;
+      const constraints = document.getElementById('write-constraints').value.trim();
+      const userMsg = `Code type needed: ${type}\nObjects involved: ${objects}\nRequirements: ${req}\nConstraints: ${constraints || 'None specified'}`;
+      await runAgent(SYSTEM_WRITE, userMsg, 'runBtnWrite', 'Writing...', 2000);
+    }
+
+    async function runAgent(system, userMsg, btnId, loadingText) {
+      const btn = document.getElementById(btnId);
+      const originalText = btn.textContent;
+      btn.textContent = loadingText; btn.disabled = true;
+      try {
+        const result = await callClaude(system, userMsg, 2000);
+        incrementRuns(); updateRunBadge();
+
+        // Extract ALL code blocks with optional filename hints
+        const codeBlocks = [];
+        const codeRegex = /```(?:apex|java)?(?:\s*\/\/\s*(.+?)\n|\n)([\s\S]*?)```/g;
+        let match;
+        while ((match = codeRegex.exec(result)) !== null) {
+          codeBlocks.push({ filename: match[1] || null, code: match[2].trim() });
+        }
+
+        // Clean explanation: remove code blocks, render markdown-style
+        let explanation = result.replace(/```[\s\S]*?```/g, '').trim();
+        // Detect filenames mentioned before code blocks (e.g. "OpportunityTrigger.trigger")
+        const filenameRegex = /\*\*([A-Za-z0-9_]+\.[a-z]+)\*\*/g;
+        const filenames = [...result.matchAll(filenameRegex)].map(m => m[1]);
+        codeBlocks.forEach((b, i) => { if (!b.filename && filenames[i]) b.filename = filenames[i]; });
+
+        // Render explanation
+        document.getElementById('outputSection').style.display = 'block';
+        document.getElementById('explanationBody').innerHTML = '<p>' + formatOutput(explanation) + '</p>';
+
+        // Render code panels
+        const codeWrap = document.getElementById('codeWrap');
+        if (codeBlocks.length > 0) {
+          codeWrap.style.display = 'block';
+          // Build tabbed panels if multiple files
+          if (codeBlocks.length === 1) {
+            codeWrap.innerHTML = `
+              <div class="code-output-header">
+                <span class="code-lang-label">${codeBlocks[0].filename || 'Apex'}</span>
+                <button class="copy-code-btn" onclick="copyCodeBlock(0)">Copy Code</button>
+              </div>
+              <pre><code class="language-java" id="codeBlock0">${escHtml(codeBlocks[0].code)}</code></pre>`;
+          } else {
+            const tabs = codeBlocks.map((b,i) => `<button class="code-file-tab ${i===0?'active':''}" onclick="showCodeTab(${i})">${b.filename||'File '+(i+1)}</button>`).join('');
+            const panels = codeBlocks.map((b,i) => `<div class="code-tab-panel ${i===0?'active':''}" id="codePanel${i}"><pre><code class="language-java" id="codeBlock${i}">${escHtml(b.code)}</code></pre></div>`).join('');
+            codeWrap.innerHTML = `
+              <div class="code-output-header" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap">${tabs}</div>
+                <button class="copy-code-btn" id="copyActiveBtn" onclick="copyActiveCode()">Copy Active File</button>
+              </div>
+              ${panels}`;
+          }
+          codeBlocks.forEach((_, i) => { const el = document.getElementById(`codeBlock${i}`); if(el) hljs.highlightElement(el); });
+        } else {
+          codeWrap.style.display = 'none';
+        }
+
+        document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); }
+      finally { btn.textContent = originalText; btn.disabled = false; }
+    }
+
+    function escHtml(t) { return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    let activeTab = 0;
+    function showCodeTab(i) {
+      activeTab = i;
+      document.querySelectorAll('.code-file-tab').forEach((t,j) => t.classList.toggle('active', i===j));
+      document.querySelectorAll('.code-tab-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+    }
+
+    function copyActiveCode() {
+      const el = document.getElementById(`codeBlock${activeTab}`);
+      if(el) navigator.clipboard.writeText(el.textContent);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy Active File', 2000);
+    }
+
+    function copyCodeBlock(i) {
+      const el = document.getElementById(`codeBlock${i}`);
+      if(el) navigator.clipboard.writeText(el.textContent);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy Code', 2000);
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(document.getElementById('codeBody').textContent);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy Code', 2000);
+    }
+
+    // Override callClaude to allow higher token limit
+    const _origCall = callClaude;
+    async function callClaude(system, userMsg, maxTokens) {
+      const res = await fetch('/.netlify/functions/claude-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001',
+          max_tokens: maxTokens || 2000,
+          system,
+          messages: [{ role: 'user', content: userMsg }]
+        })
+      });
+      if (!res.ok) throw new Error('API error — please try again.');
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message || 'API error');
+      return data.content[0].text;
+    }
+
+    function updateRunBadge() {
+      ['runBadge','runBadge2'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        const left = runsLeft();
+        b.textContent = left <= 0 ? 'Free runs used' : left === 1 ? '1 free run left' : `${left} free runs left`;
+        b.style.color = left <= 1 ? 'var(--orange)' : 'var(--muted)';
+      });
+    }
+  </script>
+</body>
+</html>

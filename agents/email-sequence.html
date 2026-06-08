@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cold Email Sequence Builder — Free AI Tool | Unwind GTM</title>
+  <meta name="description" content="Generate a complete 5-email cold outbound sequence with subject lines, personalisation hooks and CTAs. Free AI tool for B2B sales teams.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/email-sequence.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+</head>
+<body>
+  <div class="page-wrapper"><div class="content-layer"><div class="tool-page">
+    <a href="../index.html" class="tool-back">← All Agents</a>
+    <div class="tool-header">
+      <span class="tool-emoji">✉️</span>
+      <div>
+        <div class="tool-cat">MarketingOps</div>
+        <h1 class="tool-title">Cold Email Sequence Builder</h1>
+        <p class="tool-subtitle">Most cold sequences die in the first email — not from bad writing, but because they're written for "everyone," which reads to the recipient as written for no one. This agent uses your ICP and value prop to write a 5-email sequence engineered to earn a reply, not just a send.</p>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-form-panel">
+        <div class="field-grid">
+          <div class="field-group">
+            <label>Target persona <span class="req">*</span></label>
+            <input type="text" id="persona" placeholder="e.g. VP Sales at a 50-200 person B2B SaaS company">
+          </div>
+          <div class="field-group">
+            <label>Tone</label>
+            <select id="tone">
+              <option value="direct and conversational">Direct & conversational</option>
+              <option value="professional and formal">Professional & formal</option>
+              <option value="challenger — provocative but respectful">Challenger (provocative)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Your product / service <span class="req">*</span></label>
+          <textarea id="product" rows="2" placeholder="e.g. We help sales teams reduce CRM admin by 40% with AI-powered data enrichment"></textarea>
+        </div>
+        <div class="field-group">
+          <label>Main pain point you solve <span class="req">*</span></label>
+          <input type="text" id="pain" placeholder="e.g. Reps spend 3+ hours/week on manual CRM updates">
+        </div>
+        <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Build Email Sequence →</button>
+      </div>
+      <div class="tool-output-panel" id="outputPanel">
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="ph-eyebrow">Why this matters</div>
+          <p>A sequence that isn't grounded in a sharp ICP sounds like every other sequence in someone's inbox — and gets the same result: silence or an unsubscribe. The more specific your inputs here, the more each email will read like it was written for one real person, not blasted to a list.</p>
+          <hr class="ph-divider">
+          <div class="ph-eyebrow">What you'll get</div>
+          <p>A complete 5-email sequence with subject lines, opening hooks tailored to your ICP's pain points, and clear, low-friction CTAs — ready to load straight into your outbound tool.</p>
+        </div>
+        <div id="outputContent" style="display:none">
+          <div class="output-label">Your 5-Email Sequence</div>
+          <div class="output-body" id="outputBody"></div>
+          <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are an expert B2B outbound copywriter. Write a 5-email cold outbound sequence that is human, specific, and drives replies — not opens.
+
+For each email output:
+**Email [N] — [Day X]**
+Subject: [subject line]
+---
+[Email body — max 100 words, no fluff, one clear CTA]
+
+Rules:
+- Email 1: Lead with the pain, not the product
+- Email 2: Social proof or specific insight
+- Email 3: Different angle or use case
+- Email 4: Short, direct ask
+- Email 5: Breakup email — honest and brief
+- Never use "I hope this finds you well" or similar filler
+- CTAs should be low-friction (15-min call, quick question, yes/no)`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const persona = document.getElementById('persona').value.trim();
+      const product = document.getElementById('product').value.trim();
+      const pain = document.getElementById('pain').value.trim();
+      if (!persona || !product || !pain) { alert('Please fill in the required fields.'); return; }
+      const tone = document.getElementById('tone').value;
+      const userMsg = `Persona: ${persona}\nProduct: ${product}\nPain: ${pain}\nTone: ${tone}`;
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg);
+        incrementRuns(); updateRunBadge(); showOutput(result);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); } finally { setLoading(false); }
+    }
+    function setLoading(on) { const b = document.getElementById('runBtn'); b.textContent = on ? 'Building...' : 'Build Email Sequence →'; b.disabled = on; }
+    function showOutput(text) { document.getElementById('outputPlaceholder').style.display='none'; document.getElementById('outputContent').style.display='block'; document.getElementById('outputBody').innerHTML='<p>'+formatOutput(text)+'</p>'; document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
+    function copyOutput() { navigator.clipboard.writeText(document.getElementById('outputBody').innerText); event.target.textContent='Copied!'; setTimeout(()=>event.target.textContent='Copy output',2000); }
+  </script>
+</body></html>

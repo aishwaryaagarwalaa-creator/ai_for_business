@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objection Handler — Free AI Sales Tool | Unwind GTM</title>
+  <meta name="description" content="Turn any sales objection into a structured response with reframe, evidence and a deal-moving question. Free AI tool for B2B sales teams.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/objection-handler.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+</head>
+<body>
+  <div class="page-wrapper"><div class="content-layer"><div class="tool-page">
+    <a href="../index.html" class="tool-back">← All Agents</a>
+    <div class="tool-header">
+      <span class="tool-emoji">🛡️</span>
+      <div>
+        <div class="tool-cat">SalesOps</div>
+        <h1 class="tool-title">Objection Handler</h1>
+        <p class="tool-subtitle">The same objection — "send me some info," "not the right time," "we already have something for this" — can mean five different things depending on who's saying it and why. Answering with a generic script is how deals quietly die in the gap between what's said and what's actually meant. This agent helps you name what's really being said, and respond in a way that builds trust instead of pressure.</p>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-form-panel">
+        <div class="field-group">
+          <label>The objection (verbatim if possible) <span class="req">*</span></label>
+          <textarea id="objection" rows="3" placeholder='e.g. "We already have someone doing this internally" or "This isn&apos;t the right time, maybe next quarter"'></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field-group">
+            <label>What you sell <span class="req">*</span></label>
+            <input type="text" id="product" placeholder="e.g. Fractional RevOps consulting for B2B SaaS">
+          </div>
+          <div class="field-group">
+            <label>Where are you in the sales process?</label>
+            <select id="stage">
+              <option value="first call / discovery">First call / discovery</option>
+              <option value="proposal / commercial stage">Proposal / commercial stage</option>
+              <option value="negotiation / closing">Negotiation / closing</option>
+              <option value="follow-up after no response">Follow-up after silence</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Handle Objection →</button>
+      </div>
+      <div class="tool-output-panel" id="outputPanel">
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="ph-eyebrow">Why this matters</div>
+          <p>Most objection-handling advice trains reps to argue past the objection rather than understand it. The reps who actually win deals are the ones who pause, name the real concern out loud, and ask one good question that moves things forward — not the ones with the slickest comeback.</p>
+          <hr class="ph-divider">
+          <div class="ph-eyebrow">What you'll get</div>
+          <p>A breakdown of what the prospect is really saying underneath the objection, a human response that acknowledges and reframes (not a canned script), one move-forward question to ask next, and the common mistakes to avoid with this exact objection.</p>
+        </div>
+        <div id="outputContent" style="display:none">
+          <div class="output-label">Objection Response</div>
+          <div class="output-body" id="outputBody"></div>
+          <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are a senior B2B sales coach who has handled thousands of sales objections. 
+When given an objection, you diagnose the real concern underneath it and craft a response that builds trust, not pressure.
+
+Structure your response as:
+
+## Objection: "[objection]"
+
+**What They're Really Saying**
+(The underlying fear, concern, or gap in information driving this objection)
+
+**How to Respond**
+(A specific, human response — acknowledge first, then reframe. 3-5 sentences. No scripts that sound like scripts.)
+
+**The Move-Forward Question**
+(One question that either surfaces the real blocker or advances the conversation)
+
+**What NOT to Do**
+(1-2 common mistakes reps make with this specific objection)
+
+Be direct. Sound like a person, not a playbook.`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const objection = document.getElementById('objection').value.trim();
+      const product = document.getElementById('product').value.trim();
+      if (!objection || !product) { alert('Please fill in the required fields.'); return; }
+      const stage = document.getElementById('stage').value;
+      const userMsg = `Objection: "${objection}"\nWhat we sell: ${product}\nSales stage: ${stage}`;
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg);
+        incrementRuns(); updateRunBadge(); showOutput(result);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); } finally { setLoading(false); }
+    }
+    function setLoading(on) { const b = document.getElementById('runBtn'); b.textContent = on ? 'Thinking...' : 'Handle Objection →'; b.disabled = on; }
+    function showOutput(text) { document.getElementById('outputPlaceholder').style.display='none'; document.getElementById('outputContent').style.display='block'; document.getElementById('outputBody').innerHTML='<p>'+formatOutput(text)+'</p>'; document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
+    function copyOutput() { navigator.clipboard.writeText(document.getElementById('outputBody').innerText); event.target.textContent='Copied!'; setTimeout(()=>event.target.textContent='Copy output',2000); }
+  </script>
+</body></html>

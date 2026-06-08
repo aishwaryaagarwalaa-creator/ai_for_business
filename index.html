@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI for Business — Agent Library | Unwind GTM</title>
+  <meta name="description" content="Unwind GTM's AI agent development library — GTM, sales, and revenue ops agents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .index-hero {
+      padding: var(--space-xl) var(--space-md) var(--space-lg);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .index-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .index-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .index-title span { color: var(--orange); }
+    .index-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 600px;
+      margin-bottom: var(--space-md);
+    }
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-sm);
+      max-width: var(--max-width);
+      margin: 0 auto var(--space-xl);
+      padding: 0 var(--space-md);
+    }
+    .agent-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .agent-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 4px 24px rgba(26,86,219,0.08);
+      transform: translateY(-2px);
+    }
+    .agent-card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .agent-emoji { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+    .agent-cat {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .agent-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .agent-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+    .agent-arrow {
+      font-size: 0.8rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+    .section-divider {
+      max-width: var(--max-width);
+      margin: 0 auto var(--space-md);
+      padding: 0 var(--space-md);
+    }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--space-sm);
+    }
+    .add-agent-card {
+      background: var(--bg-light);
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 140px;
+    }
+    .add-agent-card .plus { font-size: 1.75rem; color: var(--border); line-height: 1; }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span style="color:#0d1f3c;font-family:'DM Sans',sans-serif;font-weight:600">unwind</span><span style="color:#F97316;font-family:'DM Sans',sans-serif;font-weight:800">GTM</span>
+        <span style="color:#4B5A7A;font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.85rem;margin-left:0.6rem">/ AI for Business</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://unwindgtm.com" class="nav-link" target="_blank" rel="noopener">unwindgtm.com ↗</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="index-hero fade-in">
+    <div class="index-eyebrow">Agent Development Library</div>
+    <h1 class="index-title">AI for <span>Business</span></h1>
+    <p class="index-lead">A standalone workspace for building, testing, and iterating on AI agents before publishing them to unwindgtm.com. Add new agents here first, refine them, then deploy.</p>
+  </div>
+
+  <div class="section-divider">
+    <div class="section-label">GTM & Prospecting</div>
+  </div>
+  <div class="agent-grid">
+    <a href="agents/gtm-starter-agent.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">🚀</span>
+        <div>
+          <div class="agent-cat">GTMOps</div>
+          <div class="agent-name">GTM Starter Agent</div>
+        </div>
+      </div>
+      <p class="agent-desc">Turns an ICP into a complete outbound sequence — prospect profile, messaging angle, and personalised first touch.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/audience-builder.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">🎯</span>
+        <div>
+          <div class="agent-cat">MarketingOps</div>
+          <div class="agent-name">Audience List Builder</div>
+        </div>
+      </div>
+      <p class="agent-desc">Builds a precise audience segment definition from your product, ICP, and campaign goal — ready to use in any ad platform or outbound tool.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/icp-generator.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">🔭</span>
+        <div>
+          <div class="agent-cat">GTMOps</div>
+          <div class="agent-name">ICP Generator</div>
+        </div>
+      </div>
+      <p class="agent-desc">Generates a detailed Ideal Customer Profile with firmographic, technographic, and behavioural signals — from a short product description.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+  </div>
+
+  <div class="section-divider">
+    <div class="section-label">Sales Enablement</div>
+  </div>
+  <div class="agent-grid">
+    <a href="agents/email-sequence.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">✉️</span>
+        <div>
+          <div class="agent-cat">MarketingOps</div>
+          <div class="agent-name">Cold Email Sequence Builder</div>
+        </div>
+      </div>
+      <p class="agent-desc">Writes a complete 5-email cold outbound sequence with subject lines, personalisation hooks, and low-friction CTAs.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/lead-research.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">🔍</span>
+        <div>
+          <div class="agent-cat">SalesOps</div>
+          <div class="agent-name">Lead Research Agent</div>
+        </div>
+      </div>
+      <p class="agent-desc">Generates a pre-call intel brief from a company name and role — so every conversation starts with context, not cold.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/objection-handler.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">🛡️</span>
+        <div>
+          <div class="agent-cat">SalesOps</div>
+          <div class="agent-name">Objection Handler</div>
+        </div>
+      </div>
+      <p class="agent-desc">Diagnoses what's really behind a sales objection and crafts a response that builds trust — not pressure.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+  </div>
+
+  <div class="section-divider">
+    <div class="section-label">Revenue Operations</div>
+  </div>
+  <div class="agent-grid">
+    <a href="agents/health-scorer.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">📊</span>
+        <div>
+          <div class="agent-cat">RevOps</div>
+          <div class="agent-name">Pipeline Health Scorer</div>
+        </div>
+      </div>
+      <p class="agent-desc">Scores a deal's health across qualification, engagement, timeline, and competitive risk — with a clear action recommendation.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/qbr-prep.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">📋</span>
+        <div>
+          <div class="agent-cat">RevOps</div>
+          <div class="agent-name">QBR Prep Agent</div>
+        </div>
+      </div>
+      <p class="agent-desc">Turns raw account data into a structured QBR narrative — performance highlights, risks, and a clear path forward.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <a href="agents/apex-agent.html" class="agent-card fade-in">
+      <div class="agent-card-top">
+        <span class="agent-emoji">⚡</span>
+        <div>
+          <div class="agent-cat">RevOps</div>
+          <div class="agent-name">Apex Revenue Agent</div>
+        </div>
+      </div>
+      <p class="agent-desc">A multi-mode RevOps powerhouse — pipeline analysis, forecast modelling, territory design, comp plan review, and more.</p>
+      <div class="agent-arrow">Open agent →</div>
+    </a>
+
+    <div class="add-agent-card">
+      <div class="plus">+</div>
+      <strong style="color:var(--navy);font-size:0.9rem">Add a new agent</strong>
+      <span>Create a new HTML file in <code style="font-size:0.8rem;background:var(--border);padding:2px 6px;border-radius:4px">agents/</code> and link it here</span>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span style="color:#0d1f3c;font-family:'DM Sans',sans-serif;font-weight:600">unwind</span><span style="color:#F97316;font-family:'DM Sans',sans-serif;font-weight:800">GTM</span>
+      </div>
+      <p style="color:#4B5A7A;font-size:0.8rem;margin-top:0.4rem">AI for Business · Agent Development Library</p>
+    </div>
+  </footer>
+</body>
+</html>

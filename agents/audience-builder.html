@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paid Audience Builder — LinkedIn, Google & Meta Targeting | Unwind GTM</title>
+  <meta name="description" content="Generate precise audience targeting for LinkedIn, Google and Meta campaigns from your ICP. Ready-to-use targeting criteria in seconds.">
+  <meta name="keywords" content="LinkedIn audience targeting, Google Ads audience, Meta ads targeting, B2B paid campaign audiences, ICP to ad targeting, demand gen tool">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/audience-builder.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+  <style>
+    .platform-tabs { display: flex; gap: 0.5rem; margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .platform-tab {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 8px 18px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--white); cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      color: var(--muted); transition: all var(--transition);
+    }
+    .platform-tab.li.active  { border-color: #0A66C2; color: #0A66C2; background: #EBF3FF; }
+    .platform-tab.go.active  { border-color: #34A853; color: #1a7a37; background: #E8F5E9; }
+    .platform-tab.me.active  { border-color: #1877F2; color: #1877F2; background: #E8F0FE; }
+    .platform-tab.li:hover   { border-color: #0A66C2; }
+    .platform-tab.go:hover   { border-color: #34A853; }
+    .platform-tab.me:hover   { border-color: #1877F2; }
+    .platform-panel { display: none; }
+    .platform-panel.active { display: block; }
+    .audience-section { margin-bottom: var(--space-md); }
+    .audience-section-title {
+      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 700; margin-bottom: 0.6rem; padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .audience-section-title.li { color: #0A66C2; border-color: #0A66C2; }
+    .audience-section-title.go { color: #34A853; border-color: #34A853; }
+    .audience-section-title.me { color: #1877F2; border-color: #1877F2; }
+    .audience-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+    .audience-item:last-child { border-bottom: none; }
+    .audience-item-label { font-size: 0.75rem; font-weight: 600; color: var(--navy); min-width: 130px; flex-shrink: 0; }
+    .audience-item-value { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .platform-output { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .platform-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
+    .platform-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+    .copy-platform-btn { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 5px 14px; font-size: 0.75rem; color: var(--muted); cursor: pointer; transition: all var(--transition); font-family: var(--font-mono); }
+    .copy-platform-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .audience-size-badge { display: inline-block; font-family: var(--font-mono); font-size: 0.65rem; padding: 3px 10px; border-radius: 20px; margin-bottom: var(--space-sm); }
+    .badge-narrow { background: #FFF3E0; color: #E65100; }
+    .badge-medium { background: #E8F5E9; color: #2E7D32; }
+    .badge-broad { background: #EBF0FD; color: var(--blue); }
+    /* Stacked sections to match the rest of the agent pages — inputs on top, full-width output below */
+    .tool-body-audience { display: flex; flex-direction: column; gap: var(--space-md); }
+    .tool-body-audience .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-md); }
+    @media(max-width:640px) { .tool-body-audience .field-grid { grid-template-columns: 1fr; } }
+    .thinking-state { padding: var(--space-md); text-align: center; color: var(--muted); font-size: 0.875rem; }
+    .thinking-state .spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--blue); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 0.5rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="content-layer">
+      <div class="tool-page" style="max-width:1000px">
+        <a href="../index.html" class="tool-back">← All Agents</a>
+        <div class="tool-header">
+          <span class="tool-emoji">🎯</span>
+          <div>
+            <div class="tool-cat">Demand Generation / Paid Media</div>
+            <h1 class="tool-title">Paid Audience Builder</h1>
+            <p class="tool-subtitle">Most paid budget gets burned on broad targeting that technically "reaches people" — just not the people who'd ever buy. High spend, low signal, a campaign that looks busy but doesn't convert. This agent turns your ICP into precise, platform-ready targeting criteria for LinkedIn, Google, and Meta — with realistic CPL estimates — so your budget goes toward the accounts most likely to actually say yes.</p>
+          </div>
+        </div>
+
+        <div class="tool-body-audience">
+          <!-- Input -->
+          <div class="tool-form-panel">
+            <div class="field-group">
+              <label>Describe your ideal customer <span class="req">*</span></label>
+              <textarea id="icp" rows="3" placeholder="e.g. VP or Director of Sales at B2B SaaS companies with 50-500 employees, Series A to C, primarily in US and UK, using Salesforce or HubSpot"></textarea>
+            </div>
+            <div class="field-group">
+              <label>What are you promoting? <span class="req">*</span></label>
+              <textarea id="offer" rows="2" placeholder="e.g. A free GTM audit for revenue ops leaders — 30-min call to diagnose their pipeline problems"></textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field-group">
+                <label>Campaign objective</label>
+                <select id="objective">
+                  <option value="lead generation (form fills or calls booked)">Lead generation — form fills / calls</option>
+                  <option value="brand awareness and thought leadership">Brand awareness / thought leadership</option>
+                  <option value="website traffic and content engagement">Website traffic / content</option>
+                  <option value="event or webinar registration">Event / webinar registrations</option>
+                  <option value="retargeting warm audiences">Retargeting warm audiences</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label>Monthly budget range</label>
+                <select id="budget">
+                  <option value="small ($500-2k/month) — prioritise precision over reach">$500–2k/month (precision)</option>
+                  <option value="medium ($2k-10k/month) — balance reach and targeting">$2k–10k/month (balanced)</option>
+                  <option value="large ($10k+/month) — can afford broader testing">$10k+/month (scale)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Platforms to target</label>
+              <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.3rem">
+                <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:500;cursor:pointer"><input type="checkbox" id="chk-li" checked> LinkedIn</label>
+                <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:500;cursor:pointer"><input type="checkbox" id="chk-go" checked> Google</label>
+                <label style="display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;font-weight:500;cursor:pointer"><input type="checkbox" id="chk-me" checked> Meta</label>
+              </div>
+            </div>
+            <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Build My Audiences →</button>
+          </div>
+
+          <!-- Output -->
+          <div id="outputPanel">
+            <div style="background:var(--bg-light);border:1px solid var(--border);border-radius:10px;padding:var(--space-md);text-align:center;color:var(--muted);font-size:0.875rem">
+              <div style="font-size:2rem;margin-bottom:0.75rem">🎯</div>
+              Your audience targeting will appear here — structured and ready to paste directly into each ad platform.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are a senior B2B demand generation strategist with 10+ years managing paid media across LinkedIn, Google Ads, and Meta. You give precise, platform-native targeting criteria that a media buyer can implement immediately.
+
+For each requested platform, output a section using this exact format:
+
+## LINKEDIN
+**Audience size:** [Narrow/Medium/Broad] — [why]
+**Job Titles:** [comma-separated list]
+**Job Functions:** [list]
+**Seniority:** [list]
+**Industries:** [list]
+**Company Size:** [ranges]
+**Geography:** [list]
+**Exclusions:** [who to exclude]
+**Matched Audiences:** [retargeting/lookalike recommendation]
+**Est. CPL:** [range]
+**Pro Tip:** [one specific tactical tip]
+
+## GOOGLE
+**Audience size:** [estimate] — [why]
+**Campaign Type:** [Search/Display/PMax — and why]
+**Exact Match Keywords:** [list]
+**Phrase Match Keywords:** [list]
+**In-Market Audiences:** [list]
+**Affinity Audiences:** [list]
+**Negative Keywords:** [list]
+**Remarketing:** [strategy]
+**Est. CPC:** [range]
+**Pro Tip:** [one specific tactical tip]
+
+## META
+**Honest Assessment:** [is Meta worth it for this ICP?]
+**Interests:** [list]
+**Behaviors:** [list]
+**Demographics:** [relevant targeting]
+**Exclusions:** [who to exclude]
+**Lookalike Strategy:** [seed audience and % recommendation]
+**Ad Format:** [best format for this objective]
+**Est. CPL:** [range]
+**Pro Tip:** [one specific tactical tip]
+
+## OVERALL STRATEGY
+**Budget Allocation:** [% per platform]
+**Sequencing:** [which platform to start with and why]
+
+Be specific. Use real platform terminology and real B2B CPL/CPC benchmarks.`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const icp = document.getElementById('icp').value.trim();
+      const offer = document.getElementById('offer').value.trim();
+      if (!icp || !offer) { alert('Please fill in the ICP and offer fields.'); return; }
+
+      const objective = document.getElementById('objective').value;
+      const budget = document.getElementById('budget').value;
+      const platforms = [];
+      if (document.getElementById('chk-li').checked) platforms.push('LinkedIn');
+      if (document.getElementById('chk-go').checked) platforms.push('Google');
+      if (document.getElementById('chk-me').checked) platforms.push('Meta');
+      if (!platforms.length) { alert('Please select at least one platform.'); return; }
+
+      const userMsg = `ICP: ${icp}\nOffer: ${offer}\nObjective: ${objective}\nBudget: ${budget}\nPlatforms requested: ${platforms.join(', ')}`;
+
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg, 2000);
+        incrementRuns(); updateRunBadge();
+        renderOutput(result, platforms);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); }
+      finally { setLoading(false); }
+    }
+
+    function renderOutput(text, platforms) {
+      // Parse markdown sections per platform
+      const sectionRegex = /## (LINKEDIN|GOOGLE|META|OVERALL STRATEGY)([\s\S]*?)(?=## |\s*$)/gi;
+      const sections = {};
+      let m;
+      while ((m = sectionRegex.exec(text)) !== null) {
+        sections[m[1].toUpperCase()] = m[2].trim();
+      }
+
+      // Render each requested platform as a tab
+      const tabsHtml = platforms.map((p, i) => {
+        const cls = p === 'LinkedIn' ? 'li' : p === 'Google' ? 'go' : 'me';
+        const emoji = p === 'LinkedIn' ? '💼' : p === 'Google' ? '🔍' : '📘';
+        return `<button class="platform-tab ${cls} ${i===0?'active':''}" onclick="switchPlatform('${p}')">${emoji} ${p}</button>`;
+      }).join('');
+
+      const platformsHtml = platforms.map((p, i) => {
+        const key = p === 'LinkedIn' ? 'LINKEDIN' : p === 'Google' ? 'GOOGLE' : 'META';
+        const content = sections[key] || 'No data returned for this platform.';
+        const cls = p === 'LinkedIn' ? 'li' : p === 'Google' ? 'go' : 'me';
+
+        // Parse **Label:** Value lines into rows
+        const rows = content.split('\n').filter(l => l.trim()).map(line => {
+          const lm = line.match(/^\*\*(.+?):\*\*\s*(.+)$/);
+          if (lm) return `<div class="audience-item"><span class="audience-item-label">${lm[1]}</span><span class="audience-item-value">${lm[2]}</span></div>`;
+          if (line.startsWith('**Pro Tip:**')) {
+            return `<div style="background:var(--light-blue);border-radius:6px;padding:0.75rem 1rem;margin-top:0.75rem;font-size:0.82rem;color:var(--navy)"><strong>💡 Pro Tip:</strong> ${line.replace('**Pro Tip:**','').trim()}</div>`;
+          }
+          return '';
+        }).join('');
+
+        return `<div class="platform-panel ${i===0?'active':''}" id="panel-${p}">
+          <div class="platform-output">
+            <div class="platform-header">
+              <div class="platform-name">${p} Targeting</div>
+              <button class="copy-platform-btn" onclick="copyPlatform('${p}')">Copy All</button>
+            </div>
+            <div class="audience-section">
+              <div class="audience-section-title ${cls}">Targeting Criteria</div>
+              ${rows || '<p style="color:var(--muted);font-size:0.875rem">'+content+'</p>'}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const strategy = sections['OVERALL STRATEGY'] || '';
+      const strategyHtml = strategy ? `<div style="background:var(--bg-light);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;margin-top:var(--space-sm)"><div style="font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--blue);margin-bottom:0.5rem">Overall Strategy</div><div style="font-size:0.875rem;color:var(--muted);line-height:1.7">${strategy.replace(/\*\*(.+?):\*\*/g,'<strong>$1:</strong>').replace(/\n/g,'<br>')}</div></div>` : '';
+
+      document.getElementById('outputPanel').innerHTML = `<div class="platform-tabs">${tabsHtml}</div>${platformsHtml}${strategyHtml}`;
+    }
+
+    function switchPlatform(platform) {
+      document.querySelectorAll('.platform-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.platform-panel').forEach(p => p.classList.remove('active'));
+      event.target.classList.add('active');
+      const panel = document.getElementById(`panel-${platform}`);
+      if (panel) panel.classList.add('active');
+    }
+
+    function copyPlatform(platform) {
+      const panel = document.getElementById(`panel-${platform}`);
+      navigator.clipboard.writeText(panel ? panel.innerText : '');
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy All', 2000);
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('runBtn');
+      btn.textContent = on ? 'Building audiences...' : 'Build My Audiences →';
+      btn.disabled = on;
+      if (on) document.getElementById('outputPanel').innerHTML = `<div class="thinking-state"><div class="spinner"></div><br>Analysing your ICP and mapping to platform targeting options...</div>`;
+    }
+
+    async function callClaude(system, userMsg, maxTokens) {
+      const res = await fetch('/.netlify/functions/claude-proxy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001',
+          max_tokens: maxTokens || 2000,
+          system,
+          messages: [{ role: 'user', content: userMsg }]
+        })
+      });
+      if (!res.ok) throw new Error('API error — please try again.');
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message || 'API error');
+      return data.content[0].text;
+    }
+  </script>
+</body>
+</html>

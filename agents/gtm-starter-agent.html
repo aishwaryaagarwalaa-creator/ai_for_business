@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTM Starter Agent — Free AI Tool for ICP, Outreach, Research & Objections | Unwind GTM</title>
+  <meta name="description" content="One free AI agent, four jobs: build your ICP, write a cold outreach sequence, research a prospect, and handle objections — all from a shared business profile.">
+  <meta name="keywords" content="ICP generator, cold email sequence, sales prospect research, objection handling AI, B2B GTM tool, free AI sales tool">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/gtm-starter-agent.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+  <style>
+    .mode-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+    .mode-pill {
+      flex:1 1 calc(50% - 10px); min-width:160px;
+      border:1.5px solid rgba(13,31,60,0.14); border-radius:12px;
+      padding:12px 14px; cursor:pointer; background:#fff;
+      display:flex; align-items:center; gap:10px;
+      transition:border-color .15s ease, background .15s ease, transform .1s ease;
+      text-align:left;
+    }
+    .mode-pill:hover { border-color:#F97316; transform:translateY(-1px); }
+    .mode-pill.active { border-color:#F97316; background:rgba(249,115,22,0.07); }
+    .mode-pill .mode-emoji { font-size:1.3rem; line-height:1; }
+    .mode-pill .mode-label { font-weight:700; font-size:0.92rem; color:#0d1f3c; display:block; }
+    .mode-pill .mode-sub { font-size:0.76rem; color:#5b6878; display:block; margin-top:2px; }
+    .section-divider { border:none; border-top:1px solid rgba(13,31,60,0.1); margin:20px 0; }
+    .context-label { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:#9aa4b2; font-weight:700; margin-bottom:10px; }
+
+    /* Flow guide + chained-output panel */
+    .flow-guide { margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(13,31,60,0.08); }
+    .flow-guide-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: #9aa4b2; font-weight: 700; margin-bottom: 0.65rem; }
+    .flow-steps { display:flex; flex-direction:column; gap:6px; }
+    .flow-step { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; font-size:0.82rem; color:#5b6878; transition:background .15s ease, color .15s ease; }
+    .flow-step .flow-num { width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(13,31,60,0.18); display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; flex-shrink:0; color:#9aa4b2; background:#fff; }
+    .flow-step .flow-arrow { margin-left:auto; opacity:0; font-size:0.85rem; color:#F97316; transition:opacity .15s ease; }
+    .flow-step.active { background:rgba(249,115,22,0.08); color:#0d1f3c; font-weight:700; }
+    .flow-step.active .flow-num { border-color:#F97316; color:#F97316; }
+    .flow-step.active .flow-arrow { opacity:1; }
+    .flow-step.done .flow-num { background:#16a34a; border-color:#16a34a; color:#fff; }
+    .flow-step.done { color:#0d1f3c; }
+    .output-placeholder .ph-eyebrow { font-family:var(--font-mono); font-size:0.65rem; letter-spacing:0.18em; text-transform:uppercase; color:#F97316; font-weight:700; margin-bottom:0.6rem; }
+    .output-placeholder p { font-size:0.88rem; color:#5b6878; line-height:1.7; margin-bottom:0.75rem; }
+    .output-placeholder .ph-hint { font-size:0.8rem; color:#0d1f3c; background:rgba(26,86,219,0.06); border-radius:8px; padding:10px 12px; margin-top:0.5rem; }
+    .chain-cta { margin-top:1.25rem; padding-top:1rem; border-top:1px solid rgba(13,31,60,0.08); }
+    .chain-cta-text { font-size:0.82rem; color:#5b6878; margin-bottom:0.65rem; line-height:1.6; }
+    .chain-cta-btn { display:inline-flex; align-items:center; gap:6px; background:#F97316; color:#fff; border:none; border-radius:8px; padding:11px 18px; font-size:0.85rem; font-weight:700; cursor:pointer; font-family:inherit; transition:background .15s ease; }
+    .chain-cta-btn:hover { background:#ea6c0a; }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper"><div class="content-layer"><div class="tool-page">
+    <a href="../index.html" class="tool-back">← All Agents</a>
+    <div class="tool-header">
+      <span class="tool-emoji">🚀</span>
+      <div>
+        <div class="tool-cat">MarketingOps · SalesOps</div>
+        <h1 class="tool-title">GTM Starter Agent <span style="color:var(--muted);font-weight:700;font-size:0.6em;letter-spacing:0">(ICP → Outreach)</span></h1>
+        <p class="tool-subtitle">Most outbound fails before it's sent — not from bad writing, but from a fuzzy idea of who it's actually for. This agent fixes that at the root: build a sharp Ideal Customer Profile first, then carry it straight into your outreach sequence, prospect research, and objection handling — so every message you send is grounded in the same clear definition of your best-fit customer.</p>
+      </div>
+    </div>
+
+    <div class="tool-body">
+      <div class="tool-form-panel">
+
+        <div class="flow-guide" style="margin-bottom:1.5rem">
+          <div class="flow-guide-label">Your ICP → Outreach flow</div>
+          <div class="flow-steps" id="flowSteps"></div>
+        </div>
+
+        <div class="context-label">Step 1 — What do you want to do?</div>
+        <div class="mode-row" id="modeRow">
+          <button type="button" class="mode-pill active" data-mode="icp" onclick="selectMode('icp')">
+            <span class="mode-emoji">🎯</span>
+            <span><span class="mode-label">Build my ICP</span><span class="mode-sub">A sharp Ideal Customer Profile</span></span>
+          </button>
+          <button type="button" class="mode-pill" data-mode="outreach" onclick="selectMode('outreach')">
+            <span class="mode-emoji">✉️</span>
+            <span><span class="mode-label">Write cold outreach</span><span class="mode-sub">3 emails + 1 call script</span></span>
+          </button>
+          <button type="button" class="mode-pill" data-mode="research" onclick="selectMode('research')">
+            <span class="mode-emoji">🔍</span>
+            <span><span class="mode-label">Research a prospect</span><span class="mode-sub">Pre-call intel brief</span></span>
+          </button>
+          <button type="button" class="mode-pill" data-mode="objection" onclick="selectMode('objection')">
+            <span class="mode-emoji">🛡️</span>
+            <span><span class="mode-label">Handle an objection</span><span class="mode-sub">Reframe + move-forward question</span></span>
+          </button>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="context-label">Step 2 — Your business (used across every mode)</div>
+        <div class="field-group">
+          <label>What does your product or service do? <span class="req">*</span></label>
+          <textarea id="product" rows="3" placeholder="e.g. We help B2B SaaS companies automate their CRM data enrichment and lead routing using AI..."></textarea>
+        </div>
+        <div class="field-grid">
+          <div class="field-group">
+            <label>Who's your target customer? <span class="req">*</span></label>
+            <input type="text" id="persona" placeholder="e.g. VP Sales / RevOps lead at a 50-200 person B2B SaaS company">
+          </div>
+          <div class="field-group">
+            <label>Main outcome or pain point you address <span class="req">*</span></label>
+            <input type="text" id="outcome" placeholder="e.g. 40% reduction in CRM admin time, reps stop wasting hours">
+          </div>
+        </div>
+
+        <hr class="section-divider" id="modeFieldsDivider">
+        <div class="context-label" id="modeFieldsLabel">Step 3 — A few details for this mode</div>
+
+        <!-- ICP-specific -->
+        <div class="mode-fields" data-mode-fields="icp">
+          <div class="field-group">
+            <label>Describe 2-3 of your best customers so far (optional)</label>
+            <textarea id="icp_customers" rows="2" placeholder="e.g. 1) 80-person fintech, Series B, had messy HubSpot data. 2) 200-person HR SaaS, no lead routing..."></textarea>
+          </div>
+        </div>
+
+        <!-- Outreach-specific -->
+        <div class="mode-fields" data-mode-fields="outreach" style="display:none">
+          <div class="field-group">
+            <label>Tone</label>
+            <select id="outreach_tone">
+              <option value="direct and conversational">Direct & conversational</option>
+              <option value="professional and formal">Professional & formal</option>
+              <option value="challenger — provocative but respectful">Challenger (provocative)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Research-specific -->
+        <div class="mode-fields" data-mode-fields="research" style="display:none">
+          <div class="field-grid">
+            <div class="field-group">
+              <label>Company you're calling on <span class="req">*</span></label>
+              <input type="text" id="research_company" placeholder="e.g. Acme Corp">
+            </div>
+            <div class="field-group">
+              <label>Prospect's role <span class="req">*</span></label>
+              <input type="text" id="research_role" placeholder="e.g. VP of Sales">
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Industry & company size (if known)</label>
+            <input type="text" id="research_context" placeholder="e.g. B2B SaaS, ~150 employees, Series B">
+          </div>
+        </div>
+
+        <!-- Objection-specific -->
+        <div class="mode-fields" data-mode-fields="objection" style="display:none">
+          <div class="field-group">
+            <label>The objection (verbatim if possible) <span class="req">*</span></label>
+            <textarea id="objection_text" rows="2" placeholder='e.g. "We already have someone doing this internally" or "Not the right time, maybe next quarter"'></textarea>
+          </div>
+          <div class="field-group">
+            <label>Where are you in the sales process?</label>
+            <select id="objection_stage">
+              <option value="first call / discovery">First call / discovery</option>
+              <option value="proposal / commercial stage">Proposal / commercial stage</option>
+              <option value="negotiation / closing">Negotiation / closing</option>
+              <option value="follow-up after no response">Follow-up after silence</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Build My ICP →</button>
+      </div>
+
+      <div class="tool-output-panel" id="outputPanel">
+        <div class="output-placeholder" id="outputPlaceholder"></div>
+
+        <div id="outputContent" style="display:none">
+          <div class="output-label" id="outputLabel">Your ICP</div>
+          <div class="output-body" id="outputBody"></div>
+          <div class="chain-cta" id="chainCta"></div>
+          <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const MODES = {
+      icp: {
+        label: 'Build my ICP',
+        runLabel: 'Build My ICP →',
+        loadingLabel: 'Generating...',
+        outputLabel: 'Your ICP',
+        system: `You are an expert B2B GTM strategist specialising in Ideal Customer Profile development.
+Given a product description, target customer, key outcome, and (optionally) examples of best customers, generate a sharp, detailed, and immediately actionable ICP.
+
+Structure your output as:
+## Ideal Customer Profile
+
+**Firmographic Criteria**
+- Company size:
+- Industry verticals:
+- Geography:
+- Stage / funding:
+- Tech stack indicators:
+
+**Buying Trigger & Timing**
+(What event or situation makes them ready to buy?)
+
+**The Buying Committee**
+(Roles involved, who champions, who blocks, who signs)
+
+**Core Pain Points**
+(3-4 specific, named pains — not generic)
+
+**What They've Tried Before**
+(Workarounds or alternatives they've exhausted)
+
+**How They Measure Success**
+(The metrics that matter to them)
+
+**Negative ICP — Who to Avoid**
+(Characteristics that signal a bad fit)
+
+Be specific and concrete. Avoid generic marketing language.`,
+        buildMsg: (ctx) => {
+          const customers = document.getElementById('icp_customers').value.trim();
+          return `Product: ${ctx.product}\n\nTarget customer: ${ctx.persona}\n\nKey outcome delivered: ${ctx.outcome}\n\nBest customers so far: ${customers || 'Not provided'}`;
+        }
+      },
+      outreach: {
+        label: 'Write cold outreach',
+        runLabel: 'Build Outreach Sequence →',
+        loadingLabel: 'Writing...',
+        outputLabel: 'Your Outreach Sequence (3 Emails + Call Script)',
+        system: `You are an expert B2B outbound strategist. Write a focused cold outbound sequence: exactly 3 emails plus 1 cold-call opening script — built to drive replies, not opens.
+
+Structure your output exactly as:
+
+**Email 1 — Day 1 (Lead with the pain)**
+Subject: [subject line]
+---
+[Email body — max 100 words, no fluff, one clear low-friction CTA]
+
+**Email 2 — Day 4 (Sharpen with proof or insight)**
+Subject: [subject line]
+---
+[Email body — max 100 words, specific social proof or a sharp insight, different angle than email 1]
+
+**Email 3 — Day 9 (Breakup — honest and brief)**
+Subject: [subject line]
+---
+[Email body — max 80 words, gives them a graceful exit, leaves the door open]
+
+**Cold Call Opening Script — use this 2-3 days after Email 2**
+(15-20 second opener that references the emailed pain point, 2 sharp discovery questions, and one line for handling "just send me an email")
+
+Rules:
+- Never use "I hope this finds you well" or similar filler
+- CTAs should be low-friction (15-min call, quick question, yes/no reply)
+- Sound like a person who has done their homework, not a template`,
+        buildMsg: (ctx) => {
+          const tone = document.getElementById('outreach_tone').value;
+          return `Product: ${ctx.product}\nTarget persona: ${ctx.persona}\nMain pain point / outcome: ${ctx.outcome}\nTone: ${tone}`;
+        }
+      },
+      research: {
+        label: 'Research a prospect',
+        runLabel: 'Generate Intel Brief →',
+        loadingLabel: 'Researching...',
+        outputLabel: 'Pre-Call Intel Brief',
+        system: `You are a senior B2B sales strategist preparing a rep for an outbound or discovery call.
+Given what the seller offers, their target customer, a specific company and a prospect's role, produce a sharp pre-call intel brief.
+
+Structure:
+## Pre-Call Brief: [Company] — [Role]
+
+**Company Snapshot**
+(Likely stage, business model, GTM motion, typical challenges at this size/stage)
+
+**What Matters to a [Role] Right Now**
+(Top 3 priorities this person likely owns — be specific to their function)
+
+**Likely Pain Points We Can Address**
+(2-3 pains directly relevant to what we sell)
+
+**Conversation Openers**
+(2 specific, non-generic questions to open the call well)
+
+**Potential Objections**
+(2 likely pushbacks and a brief response to each)
+
+**What Good Looks Like for Them**
+(The outcome they'd care about if the engagement works)
+
+Be specific and practical. Avoid generic sales advice.`,
+        buildMsg: (ctx) => {
+          const company = document.getElementById('research_company').value.trim();
+          const role = document.getElementById('research_role').value.trim();
+          const context = document.getElementById('research_context').value.trim();
+          return `What we sell: ${ctx.product}\nOur usual target customer: ${ctx.persona}\nKey outcome we deliver: ${ctx.outcome}\n\nCompany to research: ${company}\nCompany context: ${context || 'Unknown'}\nProspect role: ${role}`;
+        }
+      },
+      objection: {
+        label: 'Handle an objection',
+        runLabel: 'Handle Objection →',
+        loadingLabel: 'Thinking...',
+        outputLabel: 'Objection Response',
+        system: `You are a senior B2B sales coach who has handled thousands of sales objections.
+When given an objection plus context on what's being sold and to whom, you diagnose the real concern underneath it and craft a response that builds trust, not pressure.
+
+Structure your response as:
+
+## Objection: "[objection]"
+
+**What They're Really Saying**
+(The underlying fear, concern, or gap in information driving this objection)
+
+**How to Respond**
+(A specific, human response — acknowledge first, then reframe. 3-5 sentences. No scripts that sound like scripts.)
+
+**The Move-Forward Question**
+(One question that either surfaces the real blocker or advances the conversation)
+
+**What NOT to Do**
+(1-2 common mistakes reps make with this specific objection)
+
+Be direct. Sound like a person, not a playbook.`,
+        buildMsg: (ctx) => {
+          const objection = document.getElementById('objection_text').value.trim();
+          const stage = document.getElementById('objection_stage').value;
+          return `Objection: "${objection}"\nWhat we sell: ${ctx.product}\nTarget customer: ${ctx.persona}\nKey outcome we deliver: ${ctx.outcome}\nSales stage: ${stage}`;
+        }
+      }
+    };
+
+    let currentMode = 'icp';
+
+    /* ── Chained flow: ICP output feeds every other mode ── */
+    const MODE_ORDER = ['icp', 'outreach', 'research', 'objection'];
+    const FLOW_META = {
+      icp:       { emoji: '🎯', label: 'Build my ICP' },
+      outreach:  { emoji: '✉️', label: 'Write cold outreach' },
+      research:  { emoji: '🔍', label: 'Research a prospect' },
+      objection: { emoji: '🛡️', label: 'Handle an objection' }
+    };
+    const chainOutputs = { icp: null, outreach: null, research: null, objection: null };
+
+    const PLACEHOLDER_COPY = {
+      icp: {
+        eyebrow: 'Why this comes first',
+        body: `Most outbound, ad spend, and sales effort gets wasted chasing accounts that were never a great fit. A sharp ICP is the foundation everything downstream — messaging, targeting, even how you handle pushback — gets built on.`,
+        hint: `Fill in Step 2 and run this mode first. Its output will automatically ground the other three modes below.`
+      },
+      outreach: {
+        eyebrow: 'Why this matters',
+        body: `Generic sequences get deleted. Outreach that names a specific pain, to a specific kind of buyer, in language they actually use — gets replies instead of silence.`,
+        hint: `Build your ICP first (mode 1) — this mode will pull that output in automatically and write a sequence grounded in exactly who you're targeting.`
+      },
+      research: {
+        eyebrow: 'Why this matters',
+        body: `Reps lose calls in the first ninety seconds by sounding like they haven't done their homework. A sharp pre-call brief turns a cold intro into a conversation that feels earned.`,
+        hint: `Build your ICP first (mode 1) — your brief will be sharper when it's grounded in a clear picture of who you sell to and why they buy.`
+      },
+      objection: {
+        eyebrow: 'Why this matters',
+        body: `The same words — "not the right time," "we already have something" — mean different things depending on who's saying them and why. Responses that land diagnose the real concern; they don't recite a script.`,
+        hint: `Build your ICP first (mode 1) — it helps this mode read between the lines instead of guessing at what's really driving the objection.`
+      }
+    };
+
+    function renderFlowGuide() {
+      const wrap = document.getElementById('flowSteps');
+      wrap.innerHTML = MODE_ORDER.map((mode, i) => {
+        const meta = FLOW_META[mode];
+        const done = !!chainOutputs[mode];
+        const active = mode === currentMode;
+        const cls = ['flow-step'];
+        if (active) cls.push('active');
+        if (done) cls.push('done');
+        return `<div class="${cls.join(' ')}">
+          <span class="flow-num">${done ? '✓' : (i + 1)}</span>
+          <span class="flow-label">${meta.emoji} ${meta.label}</span>
+          <span class="flow-arrow">→</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderPlaceholder(mode) {
+      const copy = PLACEHOLDER_COPY[mode];
+      const showHint = mode === 'icp' || !chainOutputs.icp;
+      document.getElementById('outputPlaceholder').innerHTML = `
+        <div class="ph-eyebrow">${copy.eyebrow}</div>
+        <p>${copy.body}</p>
+        ${showHint ? `<div class="ph-hint">💡 ${copy.hint}</div>` : `<div class="ph-hint">✓ Your ICP is ready — it'll automatically ground this output. Fill in the fields on the left and run it.</div>`}
+      `;
+    }
+
+    function selectMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-pill').forEach(el => el.classList.toggle('active', el.dataset.mode === mode));
+      document.querySelectorAll('.mode-fields').forEach(el => {
+        el.style.display = (el.dataset.modeFields === mode) ? 'block' : 'none';
+      });
+      const m = MODES[mode];
+      document.getElementById('runBtn').textContent = m.runLabel;
+      document.getElementById('outputLabel').textContent = m.outputLabel;
+
+      // Reset to placeholder view when switching modes (each mode shows its own last output if it has one)
+      renderFlowGuide();
+      if (chainOutputs[mode]) {
+        showOutput(chainOutputs[mode], mode, false);
+      } else {
+        document.getElementById('outputContent').style.display = 'none';
+        document.getElementById('outputPlaceholder').style.display = 'block';
+        renderPlaceholder(mode);
+      }
+    }
+
+    function validateMode(mode) {
+      if (mode === 'research') {
+        return document.getElementById('research_company').value.trim() && document.getElementById('research_role').value.trim();
+      }
+      if (mode === 'objection') {
+        return document.getElementById('objection_text').value.trim();
+      }
+      return true;
+    }
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+
+      const product = document.getElementById('product').value.trim();
+      const persona = document.getElementById('persona').value.trim();
+      const outcome = document.getElementById('outcome').value.trim();
+      if (!product || !persona || !outcome) { alert('Please fill in your business details (Step 2) — they power every mode.'); return; }
+      if (!validateMode(currentMode)) { alert('Please fill in the required fields for this mode (Step 3).'); return; }
+
+      const m = MODES[currentMode];
+      const ctx = { product, persona, outcome };
+      let userMsg = m.buildMsg(ctx);
+
+      // Chain: ground every non-ICP mode in the ICP we already built, so outputs build on each other
+      if (currentMode !== 'icp' && chainOutputs.icp) {
+        userMsg = `Here is the Ideal Customer Profile we already built for this exact business — use it to sharpen and ground your output (don't just repeat it back verbatim):\n\n${chainOutputs.icp}\n\n---\n\n${userMsg}`;
+      }
+
+      setLoading(true);
+      try {
+        const result = await callClaude(m.system, userMsg);
+        incrementRuns();
+        updateRunBadge();
+        chainOutputs[currentMode] = result;
+        renderFlowGuide();
+        showOutput(result, currentMode, true);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) {
+        alert('Error: ' + e.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('runBtn');
+      const m = MODES[currentMode];
+      btn.textContent = on ? m.loadingLabel : m.runLabel;
+      btn.disabled = on;
+    }
+
+    function renderChainCta(mode) {
+      const cta = document.getElementById('chainCta');
+      const idx = MODE_ORDER.indexOf(mode);
+      const next = MODE_ORDER[idx + 1];
+      if (!next) {
+        cta.innerHTML = `<p class="chain-cta-text">You've now built a full ICP → Outreach flow — ICP, outreach, prospect research, and an objection response, all from one shared profile. That's the kind of consistency that's hard to keep up by hand across a whole team.</p>`;
+        return;
+      }
+      const nextMeta = FLOW_META[next];
+      cta.innerHTML = `
+        <p class="chain-cta-text">Next in your flow: use what you just built to power <strong>${nextMeta.label.toLowerCase()}</strong> — same shared business profile, now grounded in this output too.</p>
+        <button class="chain-cta-btn" onclick="useChain('${next}')">${nextMeta.emoji} ${nextMeta.label} →</button>
+      `;
+    }
+
+    function useChain(mode) {
+      selectMode(mode);
+      document.querySelector('.tool-form-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showOutput(text, mode, shouldScroll) {
+      mode = mode || currentMode;
+      document.getElementById('outputPlaceholder').style.display = 'none';
+      document.getElementById('outputContent').style.display = 'block';
+      document.getElementById('outputLabel').textContent = MODES[mode].outputLabel;
+      document.getElementById('outputBody').innerHTML = '<p>' + formatOutput(text) + '</p>';
+      renderChainCta(mode);
+      if (shouldScroll) {
+        document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function copyOutput() {
+      navigator.clipboard.writeText(document.getElementById('outputBody').innerText);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy output', 2000);
+    }
+
+    /* ── Init: show the flow guide + ICP placeholder before any run ── */
+    renderFlowGuide();
+    renderPlaceholder('icp');
+  </script>
+</body>
+</html>

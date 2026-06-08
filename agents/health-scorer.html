@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Health Scorer — Free CS AI Tool | Unwind GTM</title>
+  <meta name="description" content="Score customer health instantly. Input account signals and get a health rating, risk flags and specific actions. Free AI tool for Customer Success teams.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/health-scorer.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+</head>
+<body>
+  <div class="page-wrapper"><div class="content-layer"><div class="tool-page">
+    <a href="../index.html" class="tool-back">← All Agents</a>
+    <div class="tool-header">
+      <span class="tool-emoji">💚</span>
+      <div>
+        <div class="tool-cat">CSOps</div>
+        <h1 class="tool-title">Customer Health Scorer</h1>
+        <p class="tool-subtitle">Churn rarely happens overnight — it builds quietly through usage drop-off, support friction, and champions who've gone quiet, until it surfaces at the renewal call when it's too late to act. This agent turns the account signals you're already seeing into a clear health score, named risk flags, and the specific move to make next.</p>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-form-panel">
+        <div class="field-group">
+          <label>Account name & context <span class="req">*</span></label>
+          <input type="text" id="account" placeholder="e.g. Acme Corp — 80-seat SaaS, paying £40k ARR, 14 months in">
+        </div>
+        <div class="field-group">
+          <label>Product usage signals <span class="req">*</span></label>
+          <textarea id="usage" rows="3" placeholder="e.g. Logins dropped 30% last 6 weeks. Only 4 of 12 seats active. Last logged in 8 days ago. Key champion left last month."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Relationship & sentiment signals</label>
+          <textarea id="sentiment" rows="2" placeholder="e.g. Last NPS score was 6. No response to last 2 check-in emails. Renewal is in 90 days."></textarea>
+        </div>
+        <div class="field-group">
+          <label>Business outcomes achieved (if any)</label>
+          <textarea id="outcomes" rows="2" placeholder="e.g. Hit their target of 20% pipeline visibility improvement. Haven't measured ROI formally yet."></textarea>
+        </div>
+        <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Score Account Health →</button>
+      </div>
+      <div class="tool-output-panel" id="outputPanel">
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="ph-eyebrow">Why this matters</div>
+          <p>Most CS teams find out an account is at risk during the renewal conversation, by which point the relationship has already eroded. Naming the pattern early — while there's still time to act — is the difference between saving an account and writing its post-mortem.</p>
+          <hr class="ph-divider">
+          <div class="ph-eyebrow">What you'll get</div>
+          <p>A health score, specific risk flags drawn from the signals you describe, and a concrete next action to protect or grow the account — something you can act on today, not just a number to report upward.</p>
+        </div>
+        <div id="outputContent" style="display:none">
+          <div class="output-label">Health Assessment</div>
+          <div class="output-body" id="outputBody"></div>
+          <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are a senior Customer Success strategist. Given account signals, assess the health of the customer relationship and prescribe specific actions.
+
+Structure:
+## Account Health Report: [Account Name]
+
+**Health Score: [X/10] — [Healthy / At Risk / Critical]**
+
+**Score Rationale**
+(Why this score — reference the specific signals provided)
+
+**Top 3 Risk Signals**
+(The most concerning indicators, ranked by urgency)
+
+**Immediate Actions (Next 7 Days)**
+(2-3 specific, concrete actions the CSM should take right now)
+
+**30-Day Playbook**
+(What a recovery or growth plan looks like over the next month)
+
+**Expansion or Renewal Angle**
+(If healthy: growth opportunity. If at risk: how to stabilise before renewal conversation.)
+
+Be specific. Name the signals. Don't give generic CS advice.`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const account = document.getElementById('account').value.trim();
+      const usage = document.getElementById('usage').value.trim();
+      if (!account || !usage) { alert('Please fill in the required fields.'); return; }
+      const sentiment = document.getElementById('sentiment').value.trim();
+      const outcomes = document.getElementById('outcomes').value.trim();
+      const userMsg = `Account: ${account}\nUsage signals: ${usage}\nRelationship signals: ${sentiment || 'None provided'}\nOutcomes achieved: ${outcomes || 'None provided'}`;
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg);
+        incrementRuns(); updateRunBadge(); showOutput(result);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); } finally { setLoading(false); }
+    }
+    function setLoading(on) { const b = document.getElementById('runBtn'); b.textContent = on ? 'Assessing...' : 'Score Account Health →'; b.disabled = on; }
+    function showOutput(text) { document.getElementById('outputPlaceholder').style.display='none'; document.getElementById('outputContent').style.display='block'; document.getElementById('outputBody').innerHTML='<p>'+formatOutput(text)+'</p>'; document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
+    function copyOutput() { navigator.clipboard.writeText(document.getElementById('outputBody').innerText); event.target.textContent='Copied!'; setTimeout(()=>event.target.textContent='Copy output',2000); }
+  </script>
+</body></html>

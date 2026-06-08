@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICP Generator — Free AI Tool | Unwind GTM</title>
+  <meta name="description" content="Generate a sharp Ideal Customer Profile in seconds. Free AI tool for B2B SaaS marketing and sales teams.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/icp-generator.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="content-layer">
+      <div class="tool-page">
+        <a href="../index.html" class="tool-back">← All Agents</a>
+        <div class="tool-header">
+          <span class="tool-emoji">🎯</span>
+          <div>
+            <div class="tool-cat">MarketingOps</div>
+            <h1 class="tool-title">ICP Generator</h1>
+            <p class="tool-subtitle">Most GTM motions don't fail loudly — they fail quietly, from a team that never agreed on exactly who the product is for. A vague ICP shows up later as wasted ad spend, outreach that gets ignored, and a sales team chasing accounts that were never going to close. This agent gives you a sharp, written-down definition the whole team can build on.</p>
+          </div>
+        </div>
+
+        <div class="tool-body">
+          <div class="tool-form-panel">
+            <div class="field-group">
+              <label>What does your product do? <span class="req">*</span></label>
+              <textarea id="product" rows="3" placeholder="e.g. We help B2B SaaS companies automate their CRM data enrichment and lead routing using AI..."></textarea>
+            </div>
+            <div class="field-group">
+              <label>Describe your 3 best customers (size, industry, what problem they had)</label>
+              <textarea id="customers" rows="3" placeholder="e.g. 1) 80-person fintech, Series B, had messy HubSpot data. 2) 200-person HR SaaS, no lead routing..."></textarea>
+            </div>
+            <div class="field-group">
+              <label>What outcome do you deliver? <span class="req">*</span></label>
+              <input type="text" id="outcome" placeholder="e.g. 40% reduction in CRM admin time, 2x pipeline visibility">
+            </div>
+
+            <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">
+              Run ICP Generator →
+            </button>
+          </div>
+
+          <div class="tool-output-panel" id="outputPanel">
+            <div class="output-placeholder" id="outputPlaceholder">
+              <div class="ph-eyebrow">Why this matters</div>
+              <p>Ask five people on your team to describe your ideal customer and you'll likely get five different answers — and that gap is exactly where wasted budget, mismatched messaging, and slow sales cycles come from. A clear ICP, written down and shared, is the foundation everything else in GTM gets built on.</p>
+              <hr class="ph-divider">
+              <div class="ph-eyebrow">What you'll get</div>
+              <p>A structured ICP covering firmographic criteria, buying triggers, the buying committee, core pain points, how they measure success, and who to avoid — ready to plug straight into your messaging, targeting, and sales playbooks.</p>
+            </div>
+            <div id="outputContent" style="display:none">
+              <div class="output-label">Your ICP</div>
+              <div class="output-body" id="outputBody"></div>
+              <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are an expert B2B GTM strategist specialising in Ideal Customer Profile development. 
+Given a product description and customer examples, generate a sharp, detailed, and immediately actionable ICP.
+
+Structure your output as:
+## Ideal Customer Profile
+
+**Firmographic Criteria**
+- Company size:
+- Industry verticals:
+- Geography:
+- Stage / funding:
+- Tech stack indicators:
+
+**Buying Trigger & Timing**
+(What event or situation makes them ready to buy?)
+
+**The Buying Committee**
+(Roles involved, who champions, who blocks, who signs)
+
+**Core Pain Points**
+(3-4 specific, named pains — not generic)
+
+**What They've Tried Before**
+(Workarounds or alternatives they've exhausted)
+
+**How They Measure Success**
+(The metrics that matter to them)
+
+**Negative ICP — Who to Avoid**
+(Characteristics that signal a bad fit)
+
+Be specific and concrete. Avoid generic marketing language.`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const product = document.getElementById('product').value.trim();
+      const outcome = document.getElementById('outcome').value.trim();
+      if (!product || !outcome) { alert('Please fill in the required fields.'); return; }
+
+      const customers = document.getElementById('customers').value.trim();
+      const userMsg = `Product: ${product}\n\nBest customers: ${customers || 'Not provided'}\n\nKey outcome delivered: ${outcome}`;
+
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg);
+        incrementRuns();
+        updateRunBadge();
+        showOutput(result);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) {
+        alert('Error: ' + e.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function setLoading(on) {
+      const btn = document.getElementById('runBtn');
+      btn.textContent = on ? 'Generating...' : 'Run ICP Generator →';
+      btn.disabled = on;
+    }
+
+    function showOutput(text) {
+      document.getElementById('outputPlaceholder').style.display = 'none';
+      document.getElementById('outputContent').style.display = 'block';
+      document.getElementById('outputBody').innerHTML = '<p>' + formatOutput(text) + '</p>';
+      document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyOutput() {
+      navigator.clipboard.writeText(document.getElementById('outputBody').innerText);
+      event.target.textContent = 'Copied!';
+      setTimeout(() => event.target.textContent = 'Copy output', 2000);
+    }
+  </script>
+</body>
+</html>

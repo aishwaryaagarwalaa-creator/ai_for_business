@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-360KCTW4V6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-360KCTW4V6');
+  </script>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Research Agent — Free AI Tool | Unwind GTM</title>
+  <meta name="description" content="Generate a pre-call sales intel brief for any prospect in seconds. Free AI tool for B2B sales teams.">
+  <link rel="canonical" href="https://unwindgtm.com/pages/tools/lead-research.html">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/agent-tool.css">
+</head>
+<body>
+  <div class="page-wrapper"><div class="content-layer"><div class="tool-page">
+    <a href="../index.html" class="tool-back">← All Agents</a>
+    <div class="tool-header">
+      <span class="tool-emoji">🔍</span>
+      <div>
+        <div class="tool-cat">SalesOps</div>
+        <h1 class="tool-title">Lead Research Agent</h1>
+        <p class="tool-subtitle">Reps lose calls in the first ninety seconds — not because they don't know the product, but because they walk in without context on the company or the person on the other end. This agent turns a company name and a role into a sharp pre-call brief, so every conversation starts like you've actually done your homework.</p>
+      </div>
+    </div>
+    <div class="tool-body">
+      <div class="tool-form-panel">
+        <div class="field-grid">
+          <div class="field-group">
+            <label>Company name <span class="req">*</span></label>
+            <input type="text" id="company" placeholder="e.g. Acme Corp">
+          </div>
+          <div class="field-group">
+            <label>Prospect's role <span class="req">*</span></label>
+            <input type="text" id="role" placeholder="e.g. VP of Sales">
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Industry & company size (if known)</label>
+          <input type="text" id="context" placeholder="e.g. B2B SaaS, ~150 employees, Series B">
+        </div>
+        <div class="field-group">
+          <label>What you sell <span class="req">*</span></label>
+          <textarea id="product" rows="2" placeholder="e.g. Revenue operations consulting — CRM setup, pipeline architecture, GTM strategy"></textarea>
+        </div>
+        <button class="btn btn-primary run-btn" id="runBtn" onclick="runAgent()">Generate Intel Brief →</button>
+      </div>
+      <div class="tool-output-panel" id="outputPanel">
+        <div class="output-placeholder" id="outputPlaceholder">
+          <div class="ph-eyebrow">Why this matters</div>
+          <p>A generic opener — "so, tell me about your business" — signals zero preparation, and prospects notice immediately. A few minutes spent on focused research before the call changes the entire tone of the conversation, from a pitch they're tuning out to one they're willing to engage with.</p>
+          <hr class="ph-divider">
+          <div class="ph-eyebrow">What you'll get</div>
+          <p>A pre-call brief covering the company snapshot, what likely matters to this person right now, sharp conversation openers, the objections you're likely to hit, and what "good" looks like for them.</p>
+        </div>
+        <div id="outputContent" style="display:none">
+          <div class="output-label">Pre-Call Intel Brief</div>
+          <div class="output-body" id="outputBody"></div>
+          <button class="copy-btn" onclick="copyOutput()">Copy output</button>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/agent-utils.js"></script>
+  <script>
+    const SYSTEM = `You are a senior B2B sales strategist preparing a rep for an outbound or discovery call. 
+Given a company, role and what the seller offers, produce a sharp pre-call intel brief.
+
+Structure:
+## Pre-Call Brief: [Company] — [Role]
+
+**Company Snapshot**
+(Likely stage, business model, GTM motion, typical challenges at this size/stage)
+
+**What Matters to a [Role] Right Now**
+(Top 3 priorities this person likely owns — be specific to their function)
+
+**Likely Pain Points We Can Address**
+(2-3 pains directly relevant to what we sell)
+
+**Conversation Openers**
+(2 specific, non-generic questions to open the call well)
+
+**Potential Objections**
+(2 likely pushbacks and a brief response to each)
+
+**What Good Looks Like for Them**
+(The outcome they'd care about if the engagement works)
+
+Be specific and practical. Avoid generic sales advice.`;
+
+    async function runAgent() {
+      if (isGated()) { showGateModal(); return; }
+      const company = document.getElementById('company').value.trim();
+      const role = document.getElementById('role').value.trim();
+      const product = document.getElementById('product').value.trim();
+      if (!company || !role || !product) { alert('Please fill in the required fields.'); return; }
+      const context = document.getElementById('context').value.trim();
+      const userMsg = `Company: ${company}\nContext: ${context || 'Unknown'}\nProspect role: ${role}\nWhat we sell: ${product}`;
+      setLoading(true);
+      try {
+        const result = await callClaude(SYSTEM, userMsg);
+        incrementRuns(); updateRunBadge(); showOutput(result);
+        if (isGated()) setTimeout(showGateModal, 1500);
+      } catch(e) { alert('Error: ' + e.message); } finally { setLoading(false); }
+    }
+    function setLoading(on) { const b = document.getElementById('runBtn'); b.textContent = on ? 'Researching...' : 'Generate Intel Brief →'; b.disabled = on; }
+    function showOutput(text) { document.getElementById('outputPlaceholder').style.display='none'; document.getElementById('outputContent').style.display='block'; document.getElementById('outputBody').innerHTML='<p>'+formatOutput(text)+'</p>'; document.getElementById('outputPanel').scrollIntoView({behavior:'smooth',block:'start'}); }
+    function copyOutput() { navigator.clipboard.writeText(document.getElementById('outputBody').innerText); event.target.textContent='Copied!'; setTimeout(()=>event.target.textContent='Copy output',2000); }
+  </script>
+</body></html>
